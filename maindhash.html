@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAIN DASHBOARD</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="dash.css">
+
+    <style>
+        body {
+            background: #f3f6fc;
+            font-family: Arial, sans-serif;
+        }
+
+        .main-content {
+            padding: 15px 25px;
+        }
+
+        .navbar {
+            padding: 15px 22px;
+            border-radius: 12px;
+        }
+
+        .profile-area {
+            position: relative;
+        }
+
+        .profile-button {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f3f6fc;
+            border: 1px solid #e2e8f0;
+            padding: 7px 14px 7px 7px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .profile-button:hover {
+            background: #e8eef9;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #0b1f5c;
+            color: #c9972b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .profile-info {
+            text-align: left;
+            line-height: 18px;
+        }
+
+        .profile-info strong {
+            display: block;
+            font-size: 14px;
+            color: #0b1f5c;
+        }
+
+        .profile-info small {
+            font-size: 11px;
+            color: #16a34a;
+        }
+
+        .profile-dropdown {
+            width: 230px;
+            border: none;
+            border-radius: 12px;
+            padding: 10px;
+            box-shadow: 0 5px 25px #0000001a;
+        }
+
+        .dropdown-header-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 8px;
+        }
+
+        .dropdown-header-box .avatar {
+            width: 45px;
+            height: 45px;
+        }
+
+        .profile-dropdown .dropdown-item {
+            padding: 10px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .profile-dropdown .dropdown-item:hover {
+            background: #f0f4fb;
+        }
+
+        .logout-item {
+            color: #dc3545;
+        }
+
+        .notification {
+            font-size: 21px;
+            color: #0b1f5c;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .notification-dot {
+            width: 7px;
+            height: 7px;
+            background: #dc3545;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            right: 1px;
+        }
+
+        .login-btn {
+            background: #0b1f5c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .login-btn:hover {
+            background: #0a2a8f;
+            color: white;
+        }
+
+        .modal-header {
+            background: #0b1f5c;
+            color: white;
+        }
+
+        @media(max-width:576px) {
+            .main-content {
+                padding: 10px;
+            }
+
+            .profile-info {
+                display: none;
+            }
+
+            .navbar {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MAIN DASHBOARD -->
+    <div class="container-fluid">
+
+        <div class="row main-content">
+
+            <!-- NAVBAR -->
+            <nav class="navbar bg-white shadow-sm mb-4">
+
+                <div>
+                    <h5 class="fw-bold mb-0" style="color:#0b1f5c;">
+                        Dashboard
+                    </h5>
+                    <small class="text-muted">Company Overview</small>
+                </div>
+
+                <div class="d-flex align-items-center gap-4">
+
+                    <!-- NOTIFICATION -->
+                    <div class="position-relative">
+                        <i class="bi bi-bell notification"></i>
+                        <span class="notification-dot"></span>
+                    </div>
+
+                    <!-- PROFILE DROPDOWN -->
+                    <div class="dropdown profile-area" id="profileArea">
+
+                        <button
+                            class="profile-button"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false"
+                            id="profileButton">
+
+                            <div class="avatar">A</div>
+
+                            <div class="profile-info">
+                                <strong>Admin</strong>
+                                <small>
+                                    <i class="bi bi-circle-fill"
+                                    style="font-size:7px;"></i>
+                                    Online
+                                </small>
+                            </div>
+
+                            <i class="bi bi-chevron-down"></i>
+
+                        </button>
+
+                        <!-- DROPDOWN MENU -->
+                        <div class="dropdown-menu dropdown-menu-end profile-dropdown">
+
+                            <div class="dropdown-header-box">
+
+                                <div class="avatar">A</div>
+
+                                <div>
+                                    <strong>Admin</strong>
+                                    <small class="d-block text-muted">
+                                        Administrator
+                                    </small>
+                                </div>
+
+                            </div>
+
+                            <a href="#" class="dropdown-item">
+                                <i class="bi bi-person me-2"></i>
+                                My Profile
+                            </a>
+
+                            <a href="#" class="dropdown-item">
+                                <i class="bi bi-gear me-2"></i>
+                                Settings
+                            </a>
+
+                            <hr class="my-2">
+
+                            <button
+                                class="dropdown-item logout-item"
+                                type="button"
+                                data-bs-toggle="modal"
+                                data-bs-target="#logoutModal">
+
+                                <i class="bi bi-box-arrow-right me-2"></i>
+                                Logout
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- LOGIN BUTTON -->
+                    <button
+                        class="login-btn"
+                        id="loginButton"
+                        style="display:none;"
+                        onclick="loginAgain()">
+
+                        <i class="bi bi-box-arrow-in-right me-2"></i>
+                        Login
+
+                    </button>
+
+                </div>
+
+            </nav>
+
+        </div>
+
+    </div>
+
+    <!-- LOGOUT CONFIRMATION MODAL -->
+    <div class="modal fade" id="logoutModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content border-0"
+            style="border-radius:15px;">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        <i class="bi bi-box-arrow-right me-2"></i>
+                        Confirm Logout
+                    </h5>
+
+                    <button
+                        type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body text-center p-4">
+
+                    <i class="bi bi-question-circle"
+                    style="font-size:50px;color:#c9972b;"></i>
+
+                    <h5 class="mt-3">Are you sure?</h5>
+
+                    <p class="text-muted">
+                        Do you really want to logout from JKR Nexora?
+                    </p>
+
+                </div>
+
+                <div class="modal-footer justify-content-center">
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-danger"
+                        onclick="logoutAdmin()">
+                        Yes, Logout
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        /* LOGOUT */
+
+        function logoutAdmin() {
+
+            const modalElement =
+                document.getElementById("logoutModal");
+
+            const modal =
+                bootstrap.Modal.getInstance(modalElement);
+
+            if (modal) {
+                modal.hide();
+            }
+
+            document.getElementById("profileArea").style.display = "none";
+
+            document.getElementById("loginButton").style.display = "block";
+
+            alert("You have logged out successfully!");
+
+        }
+
+        /* LOGIN BUTTON */
+
+        function loginAgain() {
+
+            document.getElementById("profileArea").style.display = "block";
+
+            document.getElementById("loginButton").style.display = "none";
+
+            alert("Welcome back Admin!");
+
+        }
+
+    </script>
+
+</body>
+</html>

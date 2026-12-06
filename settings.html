@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JKR Nexora - Settings</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background: #f3f6fc;
+    font-family: Arial, sans-serif;
+}
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #0b1f5c;
+    color: white;
+    padding: 20px 15px;
+    overflow-y: auto;
+}
+.sidebar h3 {
+    color: #c9972b;
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+.sidebar button {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 8px;
+    color: white;
+    background: transparent;
+    border: 0;
+    padding: 12px;
+    border-radius: 6px;
+}
+.sidebar button:hover,
+.sidebar button.active {
+    background: #0a2a8f;
+}
+.main {
+    margin-left: 250px;
+    padding: 25px;
+}
+.topbar {
+    background: white;
+    padding: 18px 22px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px #ddd;
+}
+.section-page {
+    display: none;
+}
+.section-page.active {
+    display: block;
+}
+.card {
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px #0000000d;
+    margin-bottom: 25px;
+}
+.card-header {
+    background: #0b1f5c;
+    color: white;
+    padding: 15px;
+    border-radius: 12px 12px 0 0 !important;
+}
+.btn-gold {
+    background: #c9972b;
+    color: white;
+}
+.btn-gold:hover {
+    background: #a87b1c;
+    color: white;
+}
+.form-label {
+    font-weight: 600;
+}
+.table thead {
+    background: #dbe9f8;
+}
+.admin-photo-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #c9972b;
+    background: #dbe9f8;
+}
+.admin-list-photo {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #c9972b;
+}
+@media(max-width:768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    .main {
+        margin-left: 0;
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h3>JKR NEXORA</h3>
+
+    <button onclick="showPage('dashboard',this)">Dashboard</button>
+    <button onclick="toggleSettings()">⚙ Settings ▾</button>
+
+    <div id="settingsMenu">
+        <button onclick="showPage('locationPage',this)">📍 Location</button>
+        <button onclick="showPage('qualificationPage',this)">🎓 Qualification</button>
+        <button onclick="showPage('coursePage',this)">📚 Course & Fees</button>
+        <button onclick="showPage('adminPage',this)">👤 Admin</button>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <div class="topbar">
+        <h4 class="mb-0">JKR NEXORA - Settings Management</h4>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="section-page active">
+        <div class="card">
+            <div class="card-body">
+                <h4>Welcome to Settings</h4>
+                <p>Select Location, Qualification, Course & Fees or Admin from the left sidebar.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOCATION PAGE -->
+    <div id="locationPage" class="section-page">
+
+        <h4 class="mb-3">Location Management</h4>
+
+        <div class="card">
+            <div class="card-header">Add Location</div>
+            <div class="card-body">
+
+                <form id="locationForm">
+                    <input type="hidden" id="locationEditId">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Country</label>
+                            <select id="country" class="form-select" required>
+                                <option value="">Loading Countries...</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">State</label>
+                            <select id="state" class="form-select" required disabled>
+                                <option value="">Select State</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">City</label>
+                            <select id="city" class="form-select" required disabled>
+                                <option value="">Select City</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Pincode</label>
+                            <input type="text" id="pincode" class="form-control"
+                            placeholder="Enter Pincode" maxlength="10" required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-gold" id="locationSaveBtn">Add Location</button>
+                    <button type="button" class="btn btn-secondary" onclick="resetLocation()">Clear</button>
+                </form>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Location List</div>
+            <div class="card-body table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Country</th>
+                            <th>State</th>
+                            <th>City</th>
+                            <th>Pincode</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="locationTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUALIFICATION PAGE -->
+    <div id="qualificationPage" class="section-page">
+
+        <h4 class="mb-3">Qualification Management</h4>
+
+        <div class="card">
+            <div class="card-header">Add Qualification</div>
+            <div class="card-body">
+
+                <form id="qualificationForm">
+                    <input type="hidden" id="qualificationEditId">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Qualification Type</label>
+                            <select id="qualificationType" class="form-select" required>
+                                <option value="">Select Type</option>
+                                <option value="School">School</option>
+                                <option value="College">College</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" id="levelLabel">Standard / Course</label>
+                            <select id="qualificationLevel" class="form-select" required>
+                                <option value="">Select</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3" id="departmentBox" style="display:none;">
+                            <label class="form-label" id="departmentLabel">Department / Group</label>
+                            <select id="department" class="form-select">
+                                <option value="">Select</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3" id="subDepartmentBox" style="display:none;">
+                            <label class="form-label">Sub Department</label>
+                            <select id="subDepartment" class="form-select">
+                                <option value="">Select</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-gold" id="qualificationSaveBtn">Add Qualification</button>
+                    <button type="button" class="btn btn-secondary" onclick="resetQualification()">Clear</button>
+
+                </form>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Qualification List</div>
+            <div class="card-body table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Type</th>
+                            <th>Level</th>
+                            <th>Department / Group</th>
+                            <th>Sub Department</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="qualificationTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- COURSE PAGE -->
+    <div id="coursePage" class="section-page">
+
+        <h4 class="mb-3">Course & Fees Management</h4>
+
+        <div class="card">
+            <div class="card-header">Add Course</div>
+            <div class="card-body">
+
+                <form id="courseForm">
+                    <input type="hidden" id="courseEditId">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Course Name</label>
+                            <input type="text" id="courseName" class="form-control"
+                            placeholder="Enter Course Name" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Duration</label>
+                            <input type="text" id="courseDuration" class="form-control"
+                            placeholder="Example: 6 Months" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Fees (₹)</label>
+                            <input type="number" id="courseFees" class="form-control"
+                            min="0" placeholder="Enter Fees" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Description</label>
+                            <input type="text" id="courseDescription" class="form-control"
+                            placeholder="Enter Description">
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-gold" id="courseSaveBtn">Add Course</button>
+                    <button type="button" class="btn btn-secondary" onclick="resetCourse()">Clear</button>
+
+                </form>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Course List</div>
+            <div class="card-body table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Course</th>
+                            <th>Duration</th>
+                            <th>Fees</th>
+                            <th>Description</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="courseTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN PAGE -->
+    <div id="adminPage" class="section-page">
+
+        <h4 class="mb-3">Admin Management</h4>
+
+        <!-- ADD ADMIN FORM -->
+        <div class="card">
+            <div class="card-header">Add New Admin</div>
+
+            <div class="card-body">
+
+                <form id="adminForm">
+
+                    <input type="hidden" id="adminEditId">
+
+                    <div class="row">
+
+                        <!-- PROFILE PHOTO -->
+                        <div class="col-12 mb-4 text-center">
+
+                            <img
+                                id="adminPreview"
+                                class="admin-photo-preview"
+                                src="https://placehold.co/120x120?text=Photo"
+                                alt="Admin Profile Photo">
+
+                            <div class="mt-3">
+                                <label class="form-label">Admin Profile Photo</label>
+
+                                <input
+                                    type="file"
+                                    id="adminPhoto"
+                                    class="form-control"
+                                    accept="image/*"
+                                    style="max-width:400px;margin:auto;">
+                            </div>
+
+                            <small class="text-muted">
+                                Upload JPG, PNG or other image format. Maximum 2 MB.
+                            </small>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Admin Name</label>
+                            <input type="text" id="adminName"
+                            class="form-control"
+                            placeholder="Enter Admin Name" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Admin ID</label>
+                            <input type="text" id="adminId"
+                            class="form-control"
+                            placeholder="Enter Admin ID" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="adminEmail"
+                            class="form-control"
+                            placeholder="Enter Email" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" id="adminPhone"
+                            class="form-control"
+                            placeholder="Enter Phone Number"
+                            maxlength="15" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Admin Role</label>
+                            <select id="adminRole" class="form-select" required>
+                                <option value="">Select Role</option>
+                                <option value="Super Admin">Super Admin</option>
+                                <option value="Admin">Admin</option>
+                                <option value="Manager">Manager</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="adminPassword"
+                            class="form-control"
+                            placeholder="Enter Password"
+                            minlength="6" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Confirm Password</label>
+                            <input type="password" id="adminConfirmPassword"
+                            class="form-control"
+                            placeholder="Confirm Password"
+                            minlength="6" required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-gold" id="adminSaveBtn">
+                        Add Admin
+                    </button>
+
+                    <button type="button" class="btn btn-secondary" onclick="resetAdmin()">
+                        Clear
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+        <!-- ADMIN LIST -->
+        <div class="card">
+
+            <div class="card-header">Admin List</div>
+
+            <div class="card-body table-responsive">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Photo</th>
+                            <th>Admin Name</th>
+                            <th>Admin ID</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminTable"></tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+        <!-- CHANGE PASSWORD -->
+        <div class="card">
+
+            <div class="card-header">Change Password</div>
+
+            <div class="card-body">
+
+                <form id="passwordForm">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">New Password</label>
+                            <input type="password" id="newPassword"
+                            class="form-control"
+                            placeholder="Enter New Password"
+                            minlength="6" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Confirm Password</label>
+                            <input type="password" id="confirmPassword"
+                            class="form-control"
+                            placeholder="Confirm New Password"
+                            minlength="6" required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-gold">
+                        Update Password
+                    </button>
+
+                    <button type="reset" class="btn btn-secondary">
+                        Clear
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* COMMON FUNCTIONS */
+
+function showPage(pageId, button) {
+
+    document.querySelectorAll(".section-page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll(".sidebar button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if (button) button.classList.add("active");
+}
+
+function toggleSettings() {
+
+    const menu = document.getElementById("settingsMenu");
+
+    menu.style.display =
+        menu.style.display === "none" ? "block" : "none";
+}
+
+function getData(key) {
+
+    try {
+        return JSON.parse(localStorage.getItem(key) || "[]");
+    } catch {
+        return [];
+    }
+}
+
+function saveData(key, data) {
+
+    localStorage.setItem(key, JSON.stringify(data));
+}
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+/* ================= LOCATION ================= */
+
+const countrySelect = document.getElementById("country");
+const stateSelect = document.getElementById("state");
+const citySelect = document.getElementById("city");
+
+const API = "https://countriesnow.space/api/v0.1/countries";
+
+let locations = getData("jkrLocationRows");
+
+async function loadCountries() {
+
+    try {
+
+        countrySelect.innerHTML =
+            '<option value="">Loading Countries...</option>';
+
+        const response = await fetch(API);
+
+        if (!response.ok) throw new Error("Country API error");
+
+        const result = await response.json();
+
+        countrySelect.innerHTML =
+            '<option value="">Select Country</option>';
+
+        result.data.forEach(item => {
+            countrySelect.add(new Option(item.country, item.country));
+        });
+
+    } catch (error) {
+
+        countrySelect.innerHTML =
+            '<option value="">Unable to load countries</option>';
+
+        console.error(error);
+
+        alert("Country loading failed. Check your internet connection.");
+    }
+}
+
+countrySelect.addEventListener("change", async function() {
+
+    stateSelect.innerHTML =
+        '<option value="">Loading States...</option>';
+
+    citySelect.innerHTML =
+        '<option value="">Select City</option>';
+
+    stateSelect.disabled = true;
+    citySelect.disabled = true;
+
+    if (!this.value) {
+
+        stateSelect.innerHTML =
+            '<option value="">Select State</option>';
+
+        return;
+    }
+
+    try {
+
+        const response = await fetch(API + "/states", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({country: this.value})
+        });
+
+        if (!response.ok) throw new Error("State API error");
+
+        const result = await response.json();
+
+        stateSelect.innerHTML =
+            '<option value="">Select State</option>';
+
+        result.data.states.forEach(item => {
+            stateSelect.add(new Option(item.name, item.name));
+        });
+
+        stateSelect.disabled = false;
+
+    } catch (error) {
+
+        stateSelect.innerHTML =
+            '<option value="">Unable to load states</option>';
+
+        console.error(error);
+    }
+});
+
+stateSelect.addEventListener("change", async function() {
+
+    citySelect.innerHTML =
+        '<option value="">Loading Cities...</option>';
+
+    citySelect.disabled = true;
+
+    if (!this.value) {
+
+        citySelect.innerHTML =
+            '<option value="">Select City</option>';
+
+        return;
+    }
+
+    try {
+
+        const response = await fetch(API + "/state/cities", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                country: countrySelect.value,
+                state: this.value
+            })
+        });
+
+        if (!response.ok) throw new Error("City API error");
+
+        const result = await response.json();
+
+        citySelect.innerHTML =
+            '<option value="">Select City</option>';
+
+        result.data.forEach(item => {
+            citySelect.add(new Option(item, item));
+        });
+
+        citySelect.disabled = false;
+
+    } catch (error) {
+
+        citySelect.innerHTML =
+            '<option value="">Unable to load cities</option>';
+
+        console.error(error);
+    }
+});
+
+function renderLocations() {
+
+    const table = document.getElementById("locationTable");
+
+    if (!locations.length) {
+
+        table.innerHTML =
+            '<tr><td colspan="6" class="text-center">No Location Records Found</td></tr>';
+
+        return;
+    }
+
+    table.innerHTML = locations.map((item, index) => `
+        <tr>
+            <td>${index + 1}</td>
+            <td>${escapeHTML(item.country)}</td>
+            <td>${escapeHTML(item.state)}</td>
+            <td>${escapeHTML(item.city)}</td>
+            <td>${escapeHTML(item.pincode)}</td>
+            <td>
+                <button class="btn btn-sm btn-primary"
+                onclick="editLocation('${item.id}')">Edit</button>
+
+                <button class="btn btn-sm btn-danger"
+                onclick="deleteLocation('${item.id}')">Delete</button>
+            </td>
+        </tr>
+    `).join("");
+}
+
+document.getElementById("locationForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const id = document.getElementById("locationEditId").value;
+
+    const item = {
+        id: id || String(Date.now()),
+        country: countrySelect.value,
+        state: stateSelect.value,
+        city: citySelect.value,
+        pincode: document.getElementById("pincode").value.trim()
+    };
+
+    if (!item.country || !item.state || !item.city) {
+
+        alert("Please select Country, State and City.");
+
+        return;
+    }
+
+    if (id) {
+        locations = locations.map(x => x.id === id ? item : x);
+    } else {
+        locations.push(item);
+    }
+
+    saveData("jkrLocationRows", locations);
+
+    renderLocations();
+
+    resetLocation();
+
+    alert("Location saved successfully!");
+});
+
+async function editLocation(id) {
+
+    const item = locations.find(x => x.id === id);
+
+    if (!item) return;
+
+    document.getElementById("locationEditId").value = item.id;
+
+    document.getElementById("pincode").value = item.pincode;
+
+    countrySelect.value = item.country;
+
+    stateSelect.innerHTML =
+        '<option value="">Loading States...</option>';
+
+    citySelect.innerHTML =
+        '<option value="">Loading Cities...</option>';
+
+    stateSelect.disabled = true;
+    citySelect.disabled = true;
+
+    try {
+
+        const response = await fetch(API + "/states", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({country: item.country})
+        });
+
+        if (!response.ok) throw new Error();
+
+        const result = await response.json();
+
+        stateSelect.innerHTML =
+            '<option value="">Select State</option>';
+
+        result.data.states.forEach(s => {
+            stateSelect.add(new Option(s.name, s.name));
+        });
+
+        stateSelect.disabled = false;
+
+        stateSelect.value = item.state;
+
+        const cityResponse = await fetch(API + "/state/cities", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                country: item.country,
+                state: item.state
+            })
+        });
+
+        if (!cityResponse.ok) throw new Error();
+
+        const cityResult = await cityResponse.json();
+
+        citySelect.innerHTML =
+            '<option value="">Select City</option>';
+
+        cityResult.data.forEach(c => {
+            citySelect.add(new Option(c, c));
+        });
+
+        citySelect.disabled = false;
+
+        citySelect.value = item.city;
+
+    } catch (error) {
+
+        alert("Unable to load saved location. Please try again.");
+
+        return;
+    }
+
+    document.getElementById("locationSaveBtn").textContent =
+        "Update Location";
+
+    document.getElementById("locationForm").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function deleteLocation(id) {
+
+    if (!confirm("Are you sure you want to delete this location?")) return;
+
+    locations = locations.filter(x => x.id !== id);
+
+    saveData("jkrLocationRows", locations);
+
+    renderLocations();
+}
+
+function resetLocation() {
+
+    document.getElementById("locationForm").reset();
+
+    document.getElementById("locationEditId").value = "";
+
+    stateSelect.innerHTML =
+        '<option value="">Select State</option>';
+
+    citySelect.innerHTML =
+        '<option value="">Select City</option>';
+
+    stateSelect.disabled = true;
+    citySelect.disabled = true;
+
+    document.getElementById("locationSaveBtn").textContent =
+        "Add Location";
+}
+
+/* ================= QUALIFICATION ================= */
+
+let qualifications = getData("jkrQualificationRows");
+
+const qualificationType = document.getElementById("qualificationType");
+const qualificationLevel = document.getElementById("qualificationLevel");
+const department = document.getElementById("department");
+const subDepartment = document.getElementById("subDepartment");
+
+const departmentBox = document.getElementById("departmentBox");
+const subDepartmentBox = document.getElementById("subDepartmentBox");
+
+const levelLabel = document.getElementById("levelLabel");
+const departmentLabel = document.getElementById("departmentLabel");
+
+const diplomaDepartments = {
+
+    "Computer Engineering": ["Software", "Hardware", "Networking"],
+
+    "Mechanical Engineering": ["Production", "Automobile", "Design"],
+
+    "Civil Engineering": ["Construction", "Structural", "Surveying"],
+
+    "Electrical Engineering": ["Power Systems", "Wiring"],
+
+    "Electronics Engineering": ["Communication", "Embedded Systems"],
+
+    "Automobile Engineering": ["Vehicle Design", "Maintenance"]
+};
+
+const engineeringDepartments = {
+
+    "CSE": ["AI", "Machine Learning", "Data Science", "Cyber Security", "Full Stack"],
+
+    "IT": ["Cloud Computing", "Networking", "Software Development"],
+
+    "ECE": ["Embedded Systems", "VLSI", "Communication"],
+
+    "EEE": ["Power Systems", "Electrical Machines", "Control Systems"],
+
+    "Mechanical": ["Design", "Manufacturing", "Thermal Engineering"],
+
+    "Civil": ["Structural", "Construction", "Environmental"],
+
+    "AI & DS": ["Artificial Intelligence", "Data Analytics"],
+
+    "AI & ML": ["Machine Learning", "Deep Learning"],
+
+    "Automobile": ["Vehicle Design", "Automotive Technology"]
+};
+
+const artsDepartments = {
+
+    "BCA": ["Computer Applications", "Software Development"],
+
+    "B.Sc Computer Science": ["Programming", "Data Science", "Networking"],
+
+    "B.Sc Mathematics": ["Applied Mathematics", "Statistics"],
+
+    "B.Sc Physics": ["Applied Physics", "Electronics"],
+
+    "B.Sc Chemistry": ["Organic Chemistry", "Analytical Chemistry"],
+
+    "B.Com": ["Accounting", "Finance", "Banking"],
+
+    "BBA": ["Marketing", "Human Resources", "Finance"],
+
+    "BA English": ["Literature", "Communication"],
+
+    "BA Economics": ["Economics", "Finance"]
+};
+
+/* SCHOOL / COLLEGE TYPE */
+
+qualificationType.addEventListener("change", function() {
+
+    qualificationLevel.innerHTML =
+        '<option value="">Select</option>';
+
+    department.innerHTML =
+        '<option value="">Select</option>';
+
+    subDepartment.innerHTML =
+        '<option value="">Select</option>';
+
+    departmentBox.style.display = "none";
+
+    subDepartmentBox.style.display = "none";
+
+    if (this.value === "School") {
+
+        levelLabel.textContent = "Standard";
+
+        for (let i = 1; i <= 10; i++) {
+
+            const suffix =
+                i === 1 ? "st" :
+                i === 2 ? "nd" :
+                i === 3 ? "rd" : "th";
+
+            qualificationLevel.add(
+                new Option(i + suffix + " Standard", i + suffix + " Standard")
+            );
+        }
+
+        qualificationLevel.add(
+            new Option("11th Standard", "11th Standard")
+        );
+
+        qualificationLevel.add(
+            new Option("12th Standard", "12th Standard")
+        );
+    }
+
+    else if (this.value === "College") {
+
+        levelLabel.textContent = "College Course";
+
+        ["Diploma", "Engineering", "Arts & Science"].forEach(item => {
+            qualificationLevel.add(new Option(item, item));
+        });
+    }
+});
+
+/* STANDARD / COURSE CHANGE */
+
+qualificationLevel.addEventListener("change", function() {
+
+    department.innerHTML =
+        '<option value="">Select</option>';
+
+    subDepartment.innerHTML =
+        '<option value="">Select</option>';
+
+    departmentBox.style.display = "none";
+
+    subDepartmentBox.style.display = "none";
+
+    if (qualificationType.value === "School") {
+
+        if (this.value === "11th Standard" || this.value === "12th Standard") {
+
+            departmentLabel.textContent = "School Group";
+
+            departmentBox.style.display = "block";
+
+            [
+                "Bio-Maths",
+                "Computer Science",
+                "Pure Science",
+                "Commerce",
+                "Arts"
+            ].forEach(item => {
+                department.add(new Option(item, item));
+            });
+        }
+    }
+
+    if (qualificationType.value === "College") {
+
+        let departments = {};
+
+        if (this.value === "Diploma") {
+            departments = diplomaDepartments;
+        }
+        else if (this.value === "Engineering") {
+            departments = engineeringDepartments;
+        }
+        else if (this.value === "Arts & Science") {
+            departments = artsDepartments;
+        }
+
+        departmentLabel.textContent = "Department";
+
+        departmentBox.style.display = "block";
+
+        Object.keys(departments).forEach(item => {
+            department.add(new Option(item, item));
+        });
+    }
+});
+
+/* DEPARTMENT CHANGE */
+
+department.addEventListener("change", function() {
+
+    subDepartment.innerHTML =
+        '<option value="">Select Sub Department</option>';
+
+    if (qualificationType.value === "College") {
+
+        let departments = {};
+
+        if (qualificationLevel.value === "Diploma") {
+            departments = diplomaDepartments;
+        }
+        else if (qualificationLevel.value === "Engineering") {
+            departments = engineeringDepartments;
+        }
+        else if (qualificationLevel.value === "Arts & Science") {
+            departments = artsDepartments;
+        }
+
+        const subOptions = departments[this.value] || [];
+
+        subDepartmentBox.style.display = "block";
+
+        subOptions.forEach(item => {
+            subDepartment.add(new Option(item, item));
+        });
+    }
+});
+
+/* QUALIFICATION TABLE */
+
+function renderQualifications() {
+
+    const table = document.getElementById("qualificationTable");
+
+    if (!qualifications.length) {
+
+        table.innerHTML =
+            '<tr><td colspan="6" class="text-center">No Qualification Records Found</td></tr>';
+
+        return;
+    }
+
+    table.innerHTML = qualifications.map((item, index) => `
+        <tr>
+            <td>${index + 1}</td>
+            <td>${escapeHTML(item.type)}</td>
+            <td>${escapeHTML(item.level)}</td>
+            <td>${escapeHTML(item.department || "-")}</td>
+            <td>${escapeHTML(item.subDepartment || "-")}</td>
+            <td>
+                <button class="btn btn-sm btn-primary"
+                onclick="editQualification('${item.id}')">Edit</button>
+
+                <button class="btn btn-sm btn-danger"
+                onclick="deleteQualification('${item.id}')">Delete</button>
+            </td>
+        </tr>
+    `).join("");
+}
+
+/* ADD / UPDATE QUALIFICATION */
+
+document.getElementById("qualificationForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const id = document.getElementById("qualificationEditId").value;
+
+    const item = {
+        id: id || String(Date.now()),
+        type: qualificationType.value,
+        level: qualificationLevel.value,
+        department: department.value,
+        subDepartment: subDepartment.value
+    };
+
+    if (!item.type || !item.level) {
+
+        alert("Please select Qualification Type and Level.");
+
+        return;
+    }
+
+    if (
+        item.type === "School" &&
+        (item.level === "11th Standard" || item.level === "12th Standard") &&
+        !item.department
+    ) {
+
+        alert("Please select School Group.");
+
+        return;
+    }
+
+    if (
+        item.type === "College" &&
+        (!item.department || !item.subDepartment)
+    ) {
+
+        alert("Please select Department and Sub Department.");
+
+        return;
+    }
+
+    if (id) {
+        qualifications = qualifications.map(x => x.id === id ? item : x);
+    } else {
+        qualifications.push(item);
+    }
+
+    saveData("jkrQualificationRows", qualifications);
+
+    renderQualifications();
+
+    resetQualification();
+
+    alert("Qualification saved successfully!");
+});
+
+/* EDIT QUALIFICATION */
+
+function editQualification(id) {
+
+    const item = qualifications.find(x => x.id === id);
+
+    if (!item) return;
+
+    document.getElementById("qualificationEditId").value = item.id;
+
+    qualificationType.value = item.type;
+
+    qualificationType.dispatchEvent(new Event("change"));
+
+    qualificationLevel.value = item.level;
+
+    qualificationLevel.dispatchEvent(new Event("change"));
+
+    department.value = item.department;
+
+    if (item.type === "College") {
+
+        department.dispatchEvent(new Event("change"));
+
+        subDepartment.value = item.subDepartment;
+    }
+
+    document.getElementById("qualificationSaveBtn").textContent =
+        "Update Qualification";
+
+    document.getElementById("qualificationForm").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+/* DELETE QUALIFICATION */
+
+function deleteQualification(id) {
+
+    if (!confirm("Are you sure you want to delete this qualification?")) return;
+
+    qualifications = qualifications.filter(x => x.id !== id);
+
+    saveData("jkrQualificationRows", qualifications);
+
+    renderQualifications();
+}
+
+/* RESET QUALIFICATION */
+
+function resetQualification() {
+
+    document.getElementById("qualificationForm").reset();
+
+    document.getElementById("qualificationEditId").value = "";
+
+    qualificationLevel.innerHTML =
+        '<option value="">Select</option>';
+
+    department.innerHTML =
+        '<option value="">Select</option>';
+
+    subDepartment.innerHTML =
+        '<option value="">Select</option>';
+
+    departmentBox.style.display = "none";
+
+    subDepartmentBox.style.display = "none";
+
+    document.getElementById("qualificationSaveBtn").textContent =
+        "Add Qualification";
+}
+
+/* ================= COURSE & FEES ================= */
+
+let courses = getData("jkrCourseRows");
+
+function renderCourses() {
+
+    const table = document.getElementById("courseTable");
+
+    if (!courses.length) {
+
+        table.innerHTML =
+            '<tr><td colspan="6" class="text-center">No Course Records Found</td></tr>';
+
+        return;
+    }
+
+    table.innerHTML = courses.map((item, index) => `
+        <tr>
+            <td>${index + 1}</td>
+            <td>${escapeHTML(item.name)}</td>
+            <td>${escapeHTML(item.duration)}</td>
+            <td>₹${escapeHTML(item.fees)}</td>
+            <td>${escapeHTML(item.description || "-")}</td>
+            <td>
+                <button class="btn btn-sm btn-primary"
+                onclick="editCourse('${item.id}')">Edit</button>
+
+                <button class="btn btn-sm btn-danger"
+                onclick="deleteCourse('${item.id}')">Delete</button>
+            </td>
+        </tr>
+    `).join("");
+}
+
+/* ADD / UPDATE COURSE */
+
+document.getElementById("courseForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const id = document.getElementById("courseEditId").value;
+
+    const item = {
+        id: id || String(Date.now()),
+        name: document.getElementById("courseName").value.trim(),
+        duration: document.getElementById("courseDuration").value.trim(),
+        fees: document.getElementById("courseFees").value,
+        description: document.getElementById("courseDescription").value.trim()
+    };
+
+    if (id) {
+        courses = courses.map(x => x.id === id ? item : x);
+    } else {
+        courses.push(item);
+    }
+
+    saveData("jkrCourseRows", courses);
+
+    renderCourses();
+
+    resetCourse();
+
+    alert("Course saved successfully!");
+});
+
+/* EDIT COURSE */
+
+function editCourse(id) {
+
+    const item = courses.find(x => x.id === id);
+
+    if (!item) return;
+
+    document.getElementById("courseEditId").value = item.id;
+
+    document.getElementById("courseName").value = item.name;
+
+    document.getElementById("courseDuration").value = item.duration;
+
+    document.getElementById("courseFees").value = item.fees;
+
+    document.getElementById("courseDescription").value = item.description;
+
+    document.getElementById("courseSaveBtn").textContent =
+        "Update Course";
+
+    document.getElementById("courseForm").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+/* DELETE COURSE */
+
+function deleteCourse(id) {
+
+    if (!confirm("Are you sure you want to delete this course?")) return;
+
+    courses = courses.filter(x => x.id !== id);
+
+    saveData("jkrCourseRows", courses);
+
+    renderCourses();
+}
+
+/* RESET COURSE */
+
+function resetCourse() {
+
+    document.getElementById("courseForm").reset();
+
+    document.getElementById("courseEditId").value = "";
+
+    document.getElementById("courseSaveBtn").textContent =
+        "Add Course";
+}
+
+/* ================= ADMIN MANAGEMENT ================= */
+
+/* ADMIN DATA */
+
+let admins = getData("jkrAdminRows");
+
+let adminPhotoData = "";
+
+/* MIGRATE OLD ADMIN DETAILS */
+
+if (admins.length === 0) {
+
+    const oldAdmin = localStorage.getItem("jkrAdminDetails");
+
+    if (oldAdmin) {
+
+        try {
+
+            const oldData = JSON.parse(oldAdmin);
+
+            if (oldData && oldData.name) {
+
+                admins.push({
+
+                    id: String(Date.now()),
+
+                    name: oldData.name || "",
+
+                    adminId: oldData.id || "",
+
+                    email: oldData.email || "",
+
+                    phone: oldData.phone || "",
+
+                    role: oldData.role || "Admin",
+
+                    password: "",
+
+                    photo: ""
+
+                });
+
+                saveData("jkrAdminRows", admins);
+            }
+
+        } catch (error) {
+
+            console.error("Old admin data could not be loaded.", error);
+        }
+    }
+}
+
+/* PROFILE PHOTO PREVIEW */
+
+document.getElementById("adminPhoto").addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+
+        alert("Please select a valid image file.");
+
+        this.value = "";
+
+        return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+
+        alert("Image size must be less than 2 MB.");
+
+        this.value = "";
+
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+
+        adminPhotoData = e.target.result;
+
+        document.getElementById("adminPreview").src =
+            adminPhotoData;
+    };
+
+    reader.readAsDataURL(file);
+});
+
+/* ADMIN TABLE */
+
+function renderAdmins() {
+
+    const table = document.getElementById("adminTable");
+
+    if (!admins.length) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="8" class="text-center">
+                    No Admin Records Found
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    table.innerHTML = admins.map((item, index) => `
+
+        <tr>
+
+            <td>${index + 1}</td>
+
+            <td>
+                <img
+                    src="${item.photo || "https://placehold.co/45x45?text=Admin"}"
+                    class="admin-list-photo"
+                    alt="Admin Photo">
+            </td>
+
+            <td>${escapeHTML(item.name)}</td>
+
+            <td>${escapeHTML(item.adminId)}</td>
+
+            <td>${escapeHTML(item.email)}</td>
+
+            <td>${escapeHTML(item.phone)}</td>
+
+            <td>${escapeHTML(item.role)}</td>
+
+            <td style="min-width:190px;">
+
+                <button
+                    class="btn btn-sm btn-info mb-1"
+                    onclick="viewAdmin('${item.id}')">
+                    View
+                </button>
+
+                <button
+                    class="btn btn-sm btn-primary mb-1"
+                    onclick="editAdmin('${item.id}')">
+                    Edit
+                </button>
+
+                <button
+                    class="btn btn-sm btn-danger mb-1"
+                    onclick="deleteAdmin('${item.id}')">
+                    Delete
+                </button>
+
+            </td>
+
+        </tr>
+
+    `).join("");
+}
+
+/* ADD / UPDATE ADMIN */
+
+document.getElementById("adminForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const editId = document.getElementById("adminEditId").value;
+
+    const password =
+        document.getElementById("adminPassword").value;
+
+    const confirmPassword =
+        document.getElementById("adminConfirmPassword").value;
+
+    const enteredAdminId =
+        document.getElementById("adminId").value.trim();
+
+    /* PASSWORD VALIDATION */
+
+    if (!editId && password.length < 6) {
+
+        alert("Password must contain at least 6 characters.");
+
+        return;
+    }
+
+    if (editId && password && password.length < 6) {
+
+        alert("Password must contain at least 6 characters.");
+
+        return;
+    }
+
+    if (password !== confirmPassword) {
+
+        alert("Password and Confirm Password do not match.");
+
+        return;
+    }
+
+    /* DUPLICATE ADMIN ID CHECK */
+
+    const duplicate = admins.find(item =>
+        item.adminId.toLowerCase() === enteredAdminId.toLowerCase()
+        && item.id !== editId
+    );
+
+    if (duplicate) {
+
+        alert("This Admin ID already exists.");
+
+        return;
+    }
+
+    /* GET EXISTING ADMIN WHILE EDITING */
+
+    const oldAdmin = editId
+        ? admins.find(item => item.id === editId)
+        : null;
+
+    const item = {
+
+        id: editId || String(Date.now()),
+
+        name: document.getElementById("adminName").value.trim(),
+
+        adminId: enteredAdminId,
+
+        email: document.getElementById("adminEmail").value.trim(),
+
+        phone: document.getElementById("adminPhone").value.trim(),
+
+        role: document.getElementById("adminRole").value,
+
+        password: password || (oldAdmin ? oldAdmin.password : ""),
+
+        photo: adminPhotoData || (oldAdmin ? oldAdmin.photo : "")
+
+    };
+
+    if (editId) {
+
+        admins = admins.map(x =>
+            x.id === editId ? item : x
+        );
+
+    } else {
+
+        admins.push(item);
+    }
+
+    saveData("jkrAdminRows", admins);
+
+    renderAdmins();
+
+    resetAdmin();
+
+    alert(editId
+        ? "Admin Updated Successfully!"
+        : "New Admin Added Successfully!"
+    );
+
+});
+
+/* VIEW ADMIN */
+
+function viewAdmin(id) {
+
+    const item = admins.find(x => x.id === id);
+
+    if (!item) return;
+
+    const photo = item.photo || "https://placehold.co/120x120?text=Admin";
+
+    document.getElementById("adminViewPhoto").src = photo;
+
+    document.getElementById("adminViewName").textContent = item.name;
+
+    document.getElementById("adminViewId").textContent = item.adminId;
+
+    document.getElementById("adminViewEmail").textContent = item.email;
+
+    document.getElementById("adminViewPhone").textContent = item.phone;
+
+    document.getElementById("adminViewRole").textContent = item.role;
+
+    const modal = new bootstrap.Modal(
+        document.getElementById("adminViewModal")
+    );
+
+    modal.show();
+}
+
+/* EDIT ADMIN */
+
+function editAdmin(id) {
+
+    const item = admins.find(x => x.id === id);
+
+    if (!item) return;
+
+    document.getElementById("adminEditId").value = item.id;
+
+    document.getElementById("adminName").value = item.name;
+
+    document.getElementById("adminId").value = item.adminId;
+
+    document.getElementById("adminEmail").value = item.email;
+
+    document.getElementById("adminPhone").value = item.phone;
+
+    document.getElementById("adminRole").value = item.role;
+
+    document.getElementById("adminPassword").value =
+        item.password || "";
+
+    document.getElementById("adminConfirmPassword").value =
+        item.password || "";
+
+    adminPhotoData = item.photo || "";
+
+    document.getElementById("adminPreview").src =
+        adminPhotoData || "https://placehold.co/120x120?text=Photo";
+
+    document.getElementById("adminSaveBtn").textContent =
+        "Update Admin";
+
+    document.getElementById("adminForm").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+/* DELETE ADMIN */
+
+function deleteAdmin(id) {
+
+    if (!confirm("Are you sure you want to delete this Admin?")) return;
+
+    admins = admins.filter(item => item.id !== id);
+
+    saveData("jkrAdminRows", admins);
+
+    renderAdmins();
+
+    alert("Admin Deleted Successfully!");
+}
+
+/* RESET ADMIN FORM */
+
+function resetAdmin() {
+
+    document.getElementById("adminForm").reset();
+
+    document.getElementById("adminEditId").value = "";
+
+    adminPhotoData = "";
+
+    document.getElementById("adminPreview").src =
+        "https://placehold.co/120x120?text=Photo";
+
+    document.getElementById("adminSaveBtn").textContent =
+        "Add Admin";
+}
+
+/* CHANGE PASSWORD */
+
+document.getElementById("passwordForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const newPassword =
+        document.getElementById("newPassword").value;
+
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+    if (newPassword.length < 6) {
+
+        alert("Password must contain at least 6 characters.");
+
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+
+        alert("New Password and Confirm Password do not match.");
+
+        return;
+    }
+
+    localStorage.setItem("jkrAdminPassword", newPassword);
+
+    alert("Password Updated Successfully!");
+
+    document.getElementById("passwordForm").reset();
+
+});
+
+/* INITIAL LOAD */
+
+renderLocations();
+
+renderQualifications();
+
+renderCourses();
+
+renderAdmins();
+
+loadCountries();
+
+</script>
+
+<!-- ADMIN VIEW MODAL -->
+<div class="modal fade" id="adminViewModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header" style="background:#0b1f5c;color:white;">
+
+                <h5 class="modal-title">Admin Profile Details</h5>
+
+                <button type="button"
+                class="btn-close btn-close-white"
+                data-bs-dismiss="modal"></button>
+
+            </div>
+
+            <div class="modal-body text-center">
+
+                <img
+                    id="adminViewPhoto"
+                    src="https://placehold.co/120x120?text=Admin"
+                    class="admin-photo-preview mb-3"
+                    alt="Admin Photo">
+
+                <h5 id="adminViewName"></h5>
+
+                <hr>
+
+                <div class="text-start">
+
+                    <p><strong>Admin ID:</strong>
+                    <span id="adminViewId"></span></p>
+
+                    <p><strong>Email:</strong>
+                    <span id="adminViewEmail"></span></p>
+
+                    <p><strong>Phone:</strong>
+                    <span id="adminViewPhone"></span></p>
+
+                    <p><strong>Role:</strong>
+                    <span id="adminViewRole"></span></p>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

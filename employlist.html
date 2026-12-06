@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JKR NEXORA - Employee Management</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{background:#f3f6fc;font-family:Arial,sans-serif}
+.navbar{background:#0b1f5c}
+.page-title,.form-heading{color:#0b1f5c;font-weight:700}
+.management-card{border:0;border-radius:12px;box-shadow:0 3px 12px #00000014}
+.profile-img{width:45px;height:45px;border-radius:50%;object-fit:cover}
+.btn-primary{background:#0b1f5c;border-color:#0b1f5c}
+.btn-primary:hover{background:#173b91}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+<div class="container-fluid">
+<a class="navbar-brand fw-bold" href="#">JKR NEXORA</a>
+<span class="navbar-text text-white">Employee Management</span>
+</div>
+</nav>
+
+<div class="container-fluid p-4">
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+<div>
+<h3 class="page-title">Employee Management</h3>
+<p class="text-muted mb-0">Manage Employee Details</p>
+</div>
+<button class="btn btn-primary" onclick="openForm()">+ Add Employee</button>
+</div>
+
+<div class="card management-card">
+<div class="card-body">
+<div class="table-responsive">
+<table class="table table-bordered table-hover align-middle text-center">
+<thead class="table-dark">
+<tr>
+<th>Profile</th>
+<th>Name</th>
+<th>Phone</th>
+<th>Email</th>
+<th>Department</th>
+<th>Designation</th>
+<th>Status</th>
+<th>Resume</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="employeeTable"></tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal fade" id="formModal" tabindex="-1">
+<div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+<div class="modal-content">
+
+<div class="modal-header text-white" style="background:#0b1f5c">
+<h5 class="modal-title" id="formTitle">Add New Employee</h5>
+<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+<form id="detailsForm">
+<input type="hidden" id="editIndex" value="-1">
+
+<h6 class="form-heading mb-3">Personal Information</h6>
+
+<div class="row g-3">
+
+<div class="col-md-6">
+<label class="form-label">Employee Name *</label>
+<input type="text" class="form-control" id="recordName" required placeholder="Enter Employee Name">
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Date of Birth</label>
+<input type="date" class="form-control" id="recordDob">
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Gender</label>
+<select class="form-select" id="recordGender">
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Phone Number *</label>
+<input type="tel" class="form-control" id="recordPhone" required placeholder="Enter Phone Number">
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Email</label>
+<input type="email" class="form-control" id="recordEmail" placeholder="Enter Email">
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Emergency Contact</label>
+<input type="tel" class="form-control" id="emergencyContact" placeholder="Emergency Contact">
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Profile Photo Upload</label>
+<input type="file" class="form-control" id="recordPhoto" accept="image/*">
+<small class="text-muted">Choose an image file (maximum 1 MB)</small>
+<div id="photoPreview" class="mt-2"></div>
+</div>
+
+</div>
+
+<hr>
+<h6 class="form-heading mb-3">Address Information</h6>
+
+<div class="row g-3">
+
+<div class="col-md-6">
+<label class="form-label">Country</label>
+<select class="form-select" id="recordCountry">
+<option value="">Select Country</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">State</label>
+<select class="form-select" id="recordState" disabled>
+<option value="">Select State</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">City</label>
+<select class="form-select" id="recordCity" disabled>
+<option value="">Select City</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Town / Area</label>
+<select class="form-select" id="recordTown" disabled>
+<option value="">Select Town / Area</option>
+</select>
+</div>
+
+<div class="col-md-8">
+<label class="form-label">Street Address</label>
+<textarea class="form-control" id="recordStreet" rows="2" placeholder="Enter Street Address"></textarea>
+</div>
+
+<div class="col-md-4">
+<label class="form-label">Pincode</label>
+<input type="text" class="form-control" id="recordPincode" placeholder="Enter Pincode">
+</div>
+
+</div>
+
+<hr>
+<h6 class="form-heading mb-3">Employment Information</h6>
+
+<div class="row g-3">
+
+<div class="col-md-6">
+<label class="form-label">Department *</label>
+<select class="form-select" id="recordDepartment" required>
+<option value="">Select Department</option>
+<option>IT</option>
+<option>HR</option>
+<option>Finance</option>
+<option>Marketing</option>
+<option>Administration</option>
+<option>Training</option>
+<option>Sales</option>
+<option>Operations</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Designation *</label>
+<input type="text" class="form-control" id="recordDesignation" required placeholder="Enter Designation">
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Employment Type</label>
+<select class="form-select" id="recordEmploymentType">
+<option value="">Select Type</option>
+<option>Full-Time</option>
+<option>Part-Time</option>
+<option>Intern</option>
+<option>Contract</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Monthly Salary</label>
+<input type="number" min="0" class="form-control" id="recordSalary" placeholder="Enter Salary">
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Joining Date</label>
+<input type="date" class="form-control" id="recordJoiningDate">
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Status</label>
+<select class="form-select" id="recordStatus">
+<option>Active</option>
+<option>Inactive</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Resume Upload</label>
+<input type="file" class="form-control" id="recordResume" accept=".pdf,.doc,.docx">
+<small class="text-muted">Upload PDF, DOC or DOCX (maximum 1 MB)</small>
+<div id="resumePreview" class="mt-2"></div>
+</div>
+
+</div>
+
+<div class="modal-footer mt-4 px-0 pb-0">
+<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+<button type="reset" class="btn btn-warning">Clear</button>
+<button type="submit" class="btn btn-primary" id="saveButton">Register Employee</button>
+</div>
+
+</form>
+</div>
+</div>
+</div>
+</div>
+
+<!-- VIEW MODAL -->
+<div class="modal fade" id="viewModal" tabindex="-1">
+<div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+<div class="modal-content">
+<div class="modal-header text-white" style="background:#0b1f5c">
+<h5 class="modal-title">Employee Profile</h5>
+<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body" id="viewDetails"></div>
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+let employees = JSON.parse(localStorage.getItem("jkrEmployees")) || [];
+
+const formModal = new bootstrap.Modal(document.getElementById("formModal"));
+const viewModal = new bootstrap.Modal(document.getElementById("viewModal"));
+
+const $ = id => document.getElementById(id);
+
+function safe(value){
+return String(value ?? "").replace(/[&<>"']/g, char => ({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+})[char]);
+}
+
+function saveData(){
+localStorage.setItem("jkrEmployees",JSON.stringify(employees));
+}
+
+// FILE TO BASE64
+function readFile(file){
+return new Promise((resolve,reject)=>{
+if(!file){resolve(null);return;}
+if(file.size > 1024*1024){
+reject(new Error("File size must be below 1 MB."));
+return;
+}
+const reader = new FileReader();
+reader.onload = () => resolve({
+name:file.name,
+data:reader.result
+});
+reader.onerror = () => reject(new Error("Unable to read file."));
+reader.readAsDataURL(file);
+});
+}
+
+// COUNTRY / STATE / CITY DROPDOWNS
+const API = "https://countriesnow.space/api/v0.1";
+
+async function loadCountries(selected=""){
+const select = $("recordCountry");
+select.innerHTML = '<option value="">Loading Countries...</option>';
+
+try{
+const response = await fetch(API + "/countries");
+const result = await response.json();
+
+select.innerHTML = '<option value="">Select Country</option>';
+
+(result.data || []).forEach(item=>{
+const option = document.createElement("option");
+option.value = item.country;
+option.textContent = item.country;
+select.appendChild(option);
+});
+
+if(selected) select.value = selected;
+}catch(error){
+select.innerHTML = '<option value="">Unable to load countries</option>';
+alert("Country list load ஆகவில்லை. Internet connection check பண்ணு.");
+}
+}
+
+async function loadStates(country, selected=""){
+const state = $("recordState");
+state.innerHTML = '<option value="">Loading States...</option>';
+state.disabled = true;
+resetCity();
+
+if(!country){
+state.innerHTML = '<option value="">Select State</option>';
+return;
+}
+
+try{
+const response = await fetch(API + "/countries/states",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({country})
+});
+const result = await response.json();
+
+state.innerHTML = '<option value="">Select State</option>';
+(result.data?.states || []).forEach(item=>{
+const option = document.createElement("option");
+option.value = item.name;
+option.textContent = item.name;
+state.appendChild(option);
+});
+
+state.disabled = false;
+if(selected) state.value = selected;
+}catch(error){
+state.innerHTML = '<option value="">Unable to load states</option>';
+}
+}
+
+async function loadCities(country,stateName,selected=""){
+const city = $("recordCity");
+city.innerHTML = '<option value="">Loading Cities...</option>';
+city.disabled = true;
+resetTown();
+
+if(!country || !stateName){
+city.innerHTML = '<option value="">Select City</option>';
+return;
+}
+
+try{
+const response = await fetch(API + "/countries/state/cities",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({country,state:stateName})
+});
+const result = await response.json();
+
+city.innerHTML = '<option value="">Select City</option>';
+(result.data || []).forEach(item=>{
+const option = document.createElement("option");
+option.value = item;
+option.textContent = item;
+city.appendChild(option);
+});
+
+city.disabled = false;
+if(selected) city.value = selected;
+}catch(error){
+city.innerHTML = '<option value="">Unable to load cities</option>';
+}
+}
+
+// Sample town / area list. Add more towns as needed.
+const townData = {
+"Theni":["Theni Town","Periyakulam","Bodinayakanur","Cumbum","Andipatti","Uthamapalayam"],
+"Chennai":["T Nagar","Velachery","Anna Nagar","Adyar","Tambaram","Porur"],
+"Coimbatore":["Gandhipuram","RS Puram","Peelamedu","Singanallur","Saibaba Colony"],
+"Madurai":["Anna Nagar","KK Nagar","Thirunagar","Tallakulam","Goripalayam"],
+"Salem":["Hasthampatti","Fairlands","Ammapet","Suramangalam"],
+"Trichy":["Srirangam","Thillai Nagar","Woraiyur","Cantonment"]
+};
+
+function resetCity(){
+$("recordCity").innerHTML='<option value="">Select City</option>';
+$("recordCity").disabled=true;
+resetTown();
+}
+
+function resetTown(){
+$("recordTown").innerHTML='<option value="">Select Town / Area</option>';
+$("recordTown").disabled=true;
+}
+
+function loadTowns(city,selected=""){
+const town = $("recordTown");
+town.innerHTML='<option value="">Select Town / Area</option>';
+
+if(!city){
+town.disabled=true;
+return;
+}
+
+const list = townData[city] || ["Other / Not Listed"];
+
+list.forEach(item=>{
+const option=document.createElement("option");
+option.value=item;
+option.textContent=item;
+town.appendChild(option);
+});
+
+town.disabled=false;
+if(selected && !list.includes(selected)){
+const option=document.createElement("option");
+option.value=selected;
+option.textContent=selected;
+town.appendChild(option);
+}
+if(selected) town.value=selected;
+}
+
+$("recordCountry").addEventListener("change",()=>{
+loadStates($("recordCountry").value);
+});
+
+$("recordState").addEventListener("change",()=>{
+loadCities($("recordCountry").value,$("recordState").value);
+});
+
+$("recordCity").addEventListener("change",()=>{
+loadTowns($("recordCity").value);
+});
+
+// OPEN FORM
+function openForm(){
+$("detailsForm").reset();
+$("editIndex").value=-1;
+$("formTitle").textContent="Add New Employee";
+$("saveButton").textContent="Register Employee";
+$("photoPreview").innerHTML="";
+$("resumePreview").innerHTML="";
+resetCity();
+loadCountries();
+formModal.show();
+}
+
+// SAVE / UPDATE
+$("detailsForm").addEventListener("submit",async function(event){
+event.preventDefault();
+
+const index=Number($("editIndex").value);
+const old=index>=0 ? employees[index] : {};
+
+try{
+const photoFile=$("recordPhoto").files[0];
+const resumeFile=$("recordResume").files[0];
+
+const photo=photoFile ? await readFile(photoFile) : (old.photo || null);
+const resume=resumeFile ? await readFile(resumeFile) : (old.resume || null);
+
+const data={
+name:$("recordName").value.trim(),
+dob:$("recordDob").value,
+gender:$("recordGender").value,
+phone:$("recordPhone").value.trim(),
+email:$("recordEmail").value.trim(),
+emergencyContact:$("emergencyContact").value.trim(),
+
+photo:photo,
+resume:resume,
+
+country:$("recordCountry").value,
+state:$("recordState").value,
+city:$("recordCity").value,
+town:$("recordTown").value,
+street:$("recordStreet").value.trim(),
+pincode:$("recordPincode").value.trim(),
+
+department:$("recordDepartment").value,
+designation:$("recordDesignation").value.trim(),
+employmentType:$("recordEmploymentType").value,
+salary:$("recordSalary").value,
+joiningDate:$("recordJoiningDate").value,
+status:$("recordStatus").value
+};
+
+if(index===-1){
+employees.push(data);
+alert("Employee Registered Successfully!");
+}else{
+employees[index]=data;
+alert("Employee Details Updated Successfully!");
+}
+
+saveData();
+renderEmployees();
+formModal.hide();
+
+}catch(error){
+alert(error.message || "Something went wrong!");
+}
+});
+
+// RENDER TABLE
+function renderEmployees(){
+const table=$("employeeTable");
+
+if(employees.length===0){
+table.innerHTML=`
+<tr><td colspan="9" class="text-center text-muted p-4">
+No Employee Records Found
+</td></tr>`;
+return;
+}
+
+table.innerHTML=employees.map((item,index)=>{
+const photo=item.photo?.data || "https://placehold.co/100x100?text=Profile";
+
+return `
+<tr>
+<td><img src="${photo}" class="profile-img" alt="Profile"></td>
+<td>${safe(item.name)}</td>
+<td>${safe(item.phone)}</td>
+<td>${safe(item.email || "-")}</td>
+<td>${safe(item.department || "-")}</td>
+<td>${safe(item.designation || "-")}</td>
+<td><span class="badge ${item.status==="Active"?"bg-success":"bg-secondary"}">${safe(item.status)}</span></td>
+<td>${item.resume ? `<a href="${item.resume.data}" download="${safe(item.resume.name)}" class="btn btn-sm btn-outline-primary">Download</a>` : "-"}</td>
+<td class="text-nowrap">
+<button class="btn btn-sm btn-info text-white mb-1" onclick="viewEmployee(${index})">View</button>
+<button class="btn btn-sm btn-warning mb-1" onclick="editEmployee(${index})">Edit</button>
+<button class="btn btn-sm btn-danger mb-1" onclick="deleteEmployee(${index})">Delete</button>
+</td>
+</tr>`;
+}).join("");
+}
+
+// EDIT EMPLOYEE
+async function editEmployee(index){
+const item=employees[index];
+if(!item) return;
+
+$("detailsForm").reset();
+$("editIndex").value=index;
+$("formTitle").textContent="Edit Employee Details";
+$("saveButton").textContent="Update Employee";
+
+$("recordName").value=item.name || "";
+$("recordDob").value=item.dob || "";
+$("recordGender").value=item.gender || "";
+$("recordPhone").value=item.phone || "";
+$("recordEmail").value=item.email || "";
+$("emergencyContact").value=item.emergencyContact || "";
+
+$("recordStreet").value=item.street || "";
+$("recordPincode").value=item.pincode || "";
+
+$("recordDepartment").value=item.department || "";
+$("recordDesignation").value=item.designation || "";
+$("recordEmploymentType").value=item.employmentType || "";
+$("recordSalary").value=item.salary || "";
+$("recordJoiningDate").value=item.joiningDate || "";
+$("recordStatus").value=item.status || "Active";
+
+$("photoPreview").innerHTML=item.photo ?
+`<img src="${item.photo.data}" width="70" class="rounded"> <small>${safe(item.photo.name)}</small>` : "";
+
+$("resumePreview").innerHTML=item.resume ?
+`<small>Current file: ${safe(item.resume.name)}</small>` : "";
+
+formModal.show();
+
+await loadCountries(item.country || "");
+
+if(item.country){
+await loadStates(item.country,item.state || "");
+}
+if(item.country && item.state){
+await loadCities(item.country,item.state,item.city || "");
+}
+if(item.city){
+loadTowns(item.city,item.town || "");
+}
+}
+
+// VIEW EMPLOYEE
+function viewEmployee(index){
+const item=employees[index];
+if(!item) return;
+
+const photo=item.photo?.data || "https://placehold.co/100x100?text=Profile";
+
+$("viewDetails").innerHTML=`
+<div class="text-center mb-3">
+<img src="${photo}" class="rounded-circle mb-2" style="width:110px;height:110px;object-fit:cover">
+<h5>${safe(item.name)}</h5>
+<p class="text-muted">${safe(item.designation || "Employee")}</p>
+</div>
+<hr>
+<h6 class="text-primary">Personal Information</h6>
+<p><b>Date of Birth:</b> ${safe(item.dob || "-")}</p>
+<p><b>Gender:</b> ${safe(item.gender || "-")}</p>
+<p><b>Phone:</b> ${safe(item.phone || "-")}</p>
+<p><b>Email:</b> ${safe(item.email || "-")}</p>
+<p><b>Emergency Contact:</b> ${safe(item.emergencyContact || "-")}</p>
+
+<hr>
+<h6 class="text-primary">Address Information</h6>
+<p><b>Country:</b> ${safe(item.country || "-")}</p>
+<p><b>State:</b> ${safe(item.state || "-")}</p>
+<p><b>City:</b> ${safe(item.city || "-")}</p>
+<p><b>Town / Area:</b> ${safe(item.town || "-")}</p>
+<p><b>Street Address:</b> ${safe(item.street || "-")}</p>
+<p><b>Pincode:</b> ${safe(item.pincode || "-")}</p>
+
+<hr>
+<h6 class="text-primary">Employment Information</h6>
+<p><b>Department:</b> ${safe(item.department || "-")}</p>
+<p><b>Designation:</b> ${safe(item.designation || "-")}</p>
+<p><b>Employment Type:</b> ${safe(item.employmentType || "-")}</p>
+<p><b>Monthly Salary:</b> ${safe(item.salary || "-")}</p>
+<p><b>Joining Date:</b> ${safe(item.joiningDate || "-")}</p>
+<p><b>Status:</b> ${safe(item.status || "Active")}</p>
+<p><b>Resume:</b> ${item.resume ? `<a href="${item.resume.data}" download="${safe(item.resume.name)}">Download ${safe(item.resume.name)}</a>` : "-"}</p>
+`;
+
+viewModal.show();
+}
+
+// DELETE EMPLOYEE
+function deleteEmployee(index){
+if(!confirm("Are you sure you want to delete this employee?")) return;
+
+employees.splice(index,1);
+saveData();
+renderEmployees();
+alert("Employee Deleted Successfully!");
+}
+
+// INITIAL LOAD
+renderEmployees();
+loadCountries();
+
+</script>
+</body>
+</html>
