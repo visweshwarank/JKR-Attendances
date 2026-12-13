@@ -1,0 +1,19 @@
+/* Design tokens */
+
+:root {
+    --color-navy: #101F3D;
+    --color-navy-mid: #172D50;
+    --color-blue: #315C9A;
+    --color-blue-hover: #285394;
+    --color-gold: #c9972b;
+    --color-gold-dark: #B99135;
+    --color-bg: #F5F6FB;
+    --color-surface: #ffffff;
+    --color-text: #202B3C;
+    --color-muted: #929BAA;
+    --color-sidebar-text: #C5CDDC;
+    --sidebar-w: 250px;
+    --topbar-h: 72px;
+    --radius: 12px;
+    --shadow: 0 4px 15px rgba(20, 35, 60, 0.04);
+}

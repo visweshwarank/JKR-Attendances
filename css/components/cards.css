@@ -1,0 +1,154 @@
+/* KPI and content cards */
+
+.stat-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 23px;
+    min-height: 190px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(20, 35, 60, 0.04);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(20, 35, 60, 0.08);
+}
+
+.stat-card h3 {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.stat-card p,
+.stat-card small {
+    color: #929BAA;
+}
+
+.stat-card p {
+    font-size: 13px;
+}
+
+.stat-card small {
+    font-size: 11px;
+}
+
+.icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.icon.blue {
+    background-color: #E5EDFC;
+    color: #315C9A;
+}
+
+.icon.green {
+    background-color: #DFF5E9;
+    color: #27966B;
+}
+
+.icon.red {
+    background-color: #FCE6E6;
+    color: #D85C5C;
+}
+
+.icon.purple {
+    background-color: #FFF2D6;
+    color: #B99135;
+}
+
+.dashboard-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(20, 35, 60, 0.04);
+}
+
+.dashboard-card h4 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.dashboard-card p {
+    color: #929BAA;
+    font-size: 12px;
+}
+
+.employee {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px 0;
+    border-bottom: 1px solid #EEF0F4;
+}
+
+.employee:last-child {
+    border-bottom: none;
+}
+
+.table .employee {
+    padding: 0;
+    border-bottom: none;
+}
+
+.employee small {
+    display: block;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.employee-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.employee-avatar.green {
+    background-color: #DFF5E9;
+    color: #32966D;
+}
+
+.employee-avatar.blue {
+    background-color: #E5EDFC;
+    color: #315C9A;
+}
+
+.employee-avatar.yellow {
+    background-color: #FFF2D6;
+    color: #B18B35;
+}
+
+.employee-avatar.red {
+    background-color: #FCE6E6;
+    color: #D85C5C;
+}
+
+.employee strong {
+    font-size: 13px;
+}
+
+.employee p {
+    margin: 4px 0 0;
+    color: #929BAA;
+    font-size: 11px;
+}
+
+@media (max-width: 768px) {
+    .stat-card {
+        min-height: 150px;
+    }
+}

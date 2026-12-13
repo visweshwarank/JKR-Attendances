@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JKR NEXORA | Employees</title>
+    <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css?v=1">
+    <link rel="stylesheet" href="../css/pages/employees.css?v=1">
+    <script src="../js/config/constants.js"></script>
+    <script src="../js/services/auth.js"></script>
+    <script src="../js/services/api.js"></script>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="d-flex justify-content-between align-items-center flex-wrap mb-4 gap-2">
+            <div>
+                <h3 class="fw-bold">Employees</h3>
+                <p class="text-muted mb-0">Manage and monitor all employee details.</p>
+            </div>
+            <a href="employee-list.html" class="btn btn-primary">+ Manage Employees</a>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-3 col-sm-6">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h6 class="text-muted">Total Employees</h6>
+                        <h2 class="text-primary fw-bold" id="totalCount">0</h2>
+                        <small class="text-primary">Total Registered Employees</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h6 class="text-muted">Active Employees</h6>
+                        <h2 class="text-success fw-bold" id="activeCount">0</h2>
+                        <small class="text-success">Currently Active</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h6 class="text-muted">Present Today</h6>
+                        <h2 class="text-warning fw-bold" id="presentCount">0</h2>
+                        <small class="text-warning">Marked present / late</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h6 class="text-muted">Inactive Employees</h6>
+                        <h2 class="text-danger fw-bold" id="inactiveCount">0</h2>
+                        <small class="text-danger">Currently Inactive</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h5 class="fw-bold mb-3">Employees Reports</h5>
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h5>Daily Report</h5>
+                        <p class="text-muted">View daily employee attendance reports.</p>
+                        <a href="employee-reports.html" class="btn btn-outline-primary">View Report</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h5>Monthly Report</h5>
+                        <p class="text-muted">View monthly employee attendance reports.</p>
+                        <a href="employee-reports.html" class="btn btn-outline-success">View Report</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h5>Overall Report</h5>
+                        <p class="text-muted">View complete employee attendance reports.</p>
+                        <a href="employee-reports.html" class="btn btn-outline-warning">View Report</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h5 class="fw-bold mb-3">Department-wise Employees</h5>
+        <div class="row g-3 mb-4" id="departmentCards"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/components/sidebar.js"></script>
+    <script src="../js/components/modal.js"></script>
+    <script src="../js/components/notification.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/pages/employees.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 390" fill="none">
+  <defs>
+    <linearGradient id="bezel" x1="70" y1="8" x2="490" y2="250">
+      <stop offset="0%" stop-color="#1c2d4d"/>
+      <stop offset="100%" stop-color="#0d172c"/>
+    </linearGradient>
+    <linearGradient id="display" x1="90" y1="28" x2="470" y2="230">
+      <stop offset="0%" stop-color="#0b2f74"/>
+      <stop offset="100%" stop-color="#0a1f52"/>
+    </linearGradient>
+    <linearGradient id="deck" x1="40" y1="268" x2="520" y2="360">
+      <stop offset="0%" stop-color="#f3f6fb"/>
+      <stop offset="50%" stop-color="#c9d4e4"/>
+      <stop offset="100%" stop-color="#8d9db3"/>
+    </linearGradient>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#041028" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <ellipse cx="280" cy="368" rx="210" ry="14" fill="#041028" opacity="0.32"/>
+
+  <!-- Lid -->
+  <g filter="url(#soft)">
+    <rect x="78" y="10" width="404" height="252" rx="18" fill="url(#bezel)"/>
+    <rect x="94" y="24" width="372" height="222" rx="10" fill="url(#display)"/>
+
+    <!-- Screen UI -->
+    <rect x="108" y="36" width="344" height="198" rx="10" fill="#0c245e"/>
+
+    <rect x="108" y="36" width="344" height="34" rx="10" fill="#0a1c48"/>
+    <rect x="108" y="58" width="344" height="12" fill="#0a1c48"/>
+    <circle cx="126" cy="53" r="5" fill="#e2b51d"/>
+    <rect x="140" y="48" width="92" height="8" rx="4" fill="#d7e6ff"/>
+    <rect x="238" y="49" width="54" height="6" rx="3" fill="#7ea2d8"/>
+    <rect x="392" y="46" width="42" height="14" rx="7" fill="#16397a"/>
+
+    <!-- KPI cards -->
+    <rect x="122" y="82" width="96" height="58" rx="10" fill="#143c82"/>
+    <circle cx="138" cy="100" r="4" fill="#2ecc71"/>
+    <rect x="148" y="96" width="46" height="7" rx="3" fill="#8fb4ea"/>
+    <rect x="138" y="114" width="36" height="16" rx="4" fill="#ffffff"/>
+    <rect x="178" y="118" width="24" height="8" rx="4" fill="#2ecc71" opacity="0.85"/>
+
+    <rect x="228" y="82" width="96" height="58" rx="10" fill="#143c82"/>
+    <circle cx="244" cy="100" r="4" fill="#e74c3c"/>
+    <rect x="254" y="96" width="42" height="7" rx="3" fill="#8fb4ea"/>
+    <rect x="244" y="114" width="22" height="16" rx="4" fill="#ffffff"/>
+    <rect x="270" y="118" width="24" height="8" rx="4" fill="#e74c3c" opacity="0.85"/>
+
+    <rect x="334" y="82" width="102" height="58" rx="10" fill="#143c82"/>
+    <circle cx="350" cy="100" r="4" fill="#e2b51d"/>
+    <rect x="360" y="96" width="50" height="7" rx="3" fill="#8fb4ea"/>
+    <rect x="350" y="114" width="28" height="16" rx="4" fill="#ffffff"/>
+    <rect x="382" y="118" width="24" height="8" rx="4" fill="#e2b51d" opacity="0.85"/>
+
+    <!-- Chart + list -->
+    <rect x="122" y="152" width="168" height="68" rx="10" fill="#102f6c"/>
+    <rect x="138" y="196" width="14" height="14" rx="2" fill="#2ecc71"/>
+    <rect x="158" y="188" width="14" height="22" rx="2" fill="#2ecc71"/>
+    <rect x="178" y="180" width="14" height="30" rx="2" fill="#e2b51d"/>
+    <rect x="198" y="172" width="14" height="38" rx="2" fill="#2ecc71"/>
+    <rect x="218" y="184" width="14" height="26" rx="2" fill="#e74c3c"/>
+    <rect x="238" y="176" width="14" height="34" rx="2" fill="#2ecc71"/>
+    <rect x="258" y="190" width="14" height="20" rx="2" fill="#2ecc71"/>
+
+    <rect x="300" y="152" width="136" height="68" rx="10" fill="#102f6c"/>
+    <circle cx="320" cy="170" r="8" fill="#2b5aa8"/>
+    <rect x="334" y="166" width="78" height="7" rx="3" fill="#d7e6ff"/>
+    <rect x="400" y="165" width="22" height="9" rx="4" fill="#2ecc71"/>
+    <circle cx="320" cy="192" r="8" fill="#2b5aa8"/>
+    <rect x="334" y="188" width="70" height="7" rx="3" fill="#d7e6ff"/>
+    <rect x="400" y="187" width="22" height="9" rx="4" fill="#e74c3c"/>
+  </g>
+
+  <!-- Hinge -->
+  <rect x="168" y="260" width="224" height="8" rx="3" fill="#6f829a"/>
+
+  <!-- Base / keyboard -->
+  <path d="M46 276 H514 C532 276 540 286 536 300 L522 344 C518 356 506 364 492 364 H68 C54 364 42 356 38 344 L24 300 C20 286 28 276 46 276 Z" fill="url(#deck)"/>
+  <rect x="92" y="290" width="376" height="36" rx="6" fill="#dce5f0"/>
+  <g fill="#9aa9bd">
+    <rect x="102" y="296" width="356" height="6" rx="1.5"/>
+    <rect x="110" y="306" width="340" height="6" rx="1.5"/>
+    <rect x="122" y="316" width="316" height="6" rx="1.5"/>
+  </g>
+  <rect x="228" y="338" width="104" height="14" rx="4" fill="#eef3f9"/>
+  <rect x="236" y="356" width="88" height="5" rx="2.5" fill="#6f829a"/>
+</svg>

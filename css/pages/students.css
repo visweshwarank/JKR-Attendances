@@ -1,0 +1,58 @@
+/* Students module — addstud.html + studlist.html */
+
+body {
+    background: #f3f6fc;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    background: #0b1f5c;
+}
+
+.page-title,
+.form-heading {
+    color: #0b1f5c;
+    font-weight: 700;
+}
+
+.management-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .08);
+}
+
+.profile-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.btn-primary {
+    background: #0b1f5c;
+    border-color: #0b1f5c;
+}
+
+.btn-primary:hover {
+    background: #173b91;
+}
+
+#photoPreview {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: none;
+    border: 3px solid #dbe9f8;
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+.section-heading {
+    background: #eef3fc;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}

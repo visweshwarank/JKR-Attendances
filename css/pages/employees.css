@@ -1,0 +1,38 @@
+/* Employees module — employees.html + employee-list.html */
+
+body {
+    background: #f3f6fc;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    background: #0b1f5c;
+}
+
+.page-title,
+.form-heading {
+    color: #0b1f5c;
+    font-weight: 700;
+}
+
+.management-card {
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000014;
+}
+
+.profile-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.btn-primary {
+    background: #0b1f5c;
+    border-color: #0b1f5c;
+}
+
+.btn-primary:hover {
+    background: #173b91;
+}

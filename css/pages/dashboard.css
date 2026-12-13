@@ -1,0 +1,110 @@
+.dashboard-header {
+    background: linear-gradient(110deg, #172D50, #315C9A);
+    color: #ffffff;
+    padding: 28px;
+    border-radius: 13px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 110px;
+}
+
+.dashboard-header h2 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.dashboard-header p {
+    font-size: 14px;
+    color: #DCE5F4;
+}
+
+.dashboard-header small {
+    color: #C9D5E7;
+    letter-spacing: 1px;
+}
+
+.dashboard-header h3 {
+    color: #D9A936;
+    font-size: 19px;
+    margin-top: 7px;
+}
+
+.graph {
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    height: 200px;
+    padding: 20px 10px;
+}
+
+.graph-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    height: 100%;
+}
+
+.bar {
+    width: 28px;
+    min-height: 8px;
+    background-color: #315C9A;
+    border-radius: 5px 5px 0 0;
+}
+
+.graph-item span {
+    color: #929BAA;
+    font-size: 11px;
+}
+
+@media (max-width: 768px) {
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .dashboard-header h2 {
+        font-size: 20px;
+    }
+}
+
+.dashboard-card .d-flex.justify-content-between {
+    align-items: flex-start;
+}
+
+.dash-action-btn,
+.dashboard-card .btn-outline-secondary,
+.dashboard-card .btn-outline-primary {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    padding: 0 14px !important;
+    border-radius: 8px;
+    font-size: 13px !important;
+    font-weight: 600;
+    line-height: 1 !important;
+    white-space: nowrap;
+    text-decoration: none !important;
+    background: #fff !important;
+}
+
+.dash-action-btn,
+.dashboard-card .btn-outline-secondary {
+    border: 1px solid #d5dce8 !important;
+    color: #1b2b4b !important;
+}
+
+.dash-action-btn-primary,
+.dashboard-card .btn-outline-primary {
+    border: 1px solid #315C9A !important;
+    color: #315C9A !important;
+}

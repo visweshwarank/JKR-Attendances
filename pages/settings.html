@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | JKR NEXORA</title>
+    <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css?v=1">
+    <link rel="stylesheet" href="../css/pages/settings.css?v=2">
+    <script src="../js/config/constants.js"></script>
+    <script src="../js/services/auth.js"></script>
+    <script src="../js/services/api.js"></script>
+</head>
+<body>
+    <div class="settings-main container-fluid">
+        <div class="bg-white p-3 rounded shadow-sm mb-4">
+            <h4 class="mb-1">Settings</h4>
+            <p class="text-secondary mb-0">Manage location, qualification, courses and admin users</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-geo-alt fs-1 text-primary"></i>
+                        <h5 class="mt-3">Location</h5>
+                        <p class="text-secondary">Manage countries, states, cities and pincodes.</p>
+                        <a href="location.html" class="btn btn-primary">Open Location</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-mortarboard fs-1 text-success"></i>
+                        <h5 class="mt-3">Qualification</h5>
+                        <p class="text-secondary">Manage school and college qualification types.</p>
+                        <a href="qualification.html" class="btn btn-success">Open Qualification</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-journal-text fs-1" style="color:#c9972b;"></i>
+                        <h5 class="mt-3">Course & Fees</h5>
+                        <p class="text-secondary">Manage course names, duration and fees.</p>
+                        <a href="course.html" class="btn btn-gold">Open Course & Fees</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-shield-lock fs-1 text-danger"></i>
+                        <h5 class="mt-3">Admin</h5>
+                        <p class="text-secondary">Manage admin users, roles and passwords.</p>
+                        <a href="admin.html" class="btn btn-danger">Open Admin</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/components/sidebar.js"></script>
+    <script src="../js/components/modal.js"></script>
+    <script src="../js/components/notification.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/pages/settings.js?v=2"></script>
+</body>
+</html>

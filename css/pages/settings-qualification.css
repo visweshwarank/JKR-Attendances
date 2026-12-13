@@ -1,0 +1,5 @@
+/* Settings > Qualification */
+#departmentBox,
+#subDepartmentBox {
+    display: none;
+}

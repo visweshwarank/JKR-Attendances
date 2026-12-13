@@ -1,0 +1,14 @@
+/* Popups and confirmation dialogs */
+
+.logout-item {
+    color: #dc3545;
+}
+
+.modal-header {
+    background: #0b1f5c;
+    color: white;
+}
+
+.modal-title {
+    font-weight: bold;
+}

@@ -1,0 +1,72 @@
+/* Data tables and status badges */
+
+.table {
+    margin-top: 18px;
+    vertical-align: middle;
+}
+
+.table thead th {
+    background-color: #F5F6FA;
+    color: #8993A4;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 15px 10px;
+    border: none;
+}
+
+.table tbody td {
+    padding: 17px 10px;
+    font-size: 12px;
+    color: #293548;
+    border-bottom: 1px solid #EEF0F4;
+}
+
+.table tbody tr:hover {
+    background-color: #FAFBFD;
+}
+
+.table tbody td strong {
+    font-size: 12px;
+}
+
+.table tbody td small {
+    display: block;
+    color: #929BAA;
+    margin-top: 3px;
+}
+
+.badge {
+    padding: 6px 11px;
+    font-size: 10px;
+    font-weight: 500;
+    border-radius: 20px;
+}
+
+.bg-success {
+    background-color: #DFF5E9 !important;
+    color: #32966D !important;
+}
+
+.bg-danger {
+    background-color: #FCE6E6 !important;
+    color: #C95353 !important;
+}
+
+.bg-warning {
+    background-color: #FFF2D6 !important;
+    color: #B18B35 !important;
+}
+
+.empty-state {
+    color: #929BAA;
+    text-align: center;
+    padding: 28px 12px;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 14px;
+}

@@ -1,0 +1,338 @@
+/* Top bar and profile dropdown */
+
+.navbar {
+    background: transparent;
+    padding: 0 0 25px;
+    display: flex;
+    position: fixed;
+}
+
+.navbar h2 {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.navbar p {
+    color: #929BAA;
+    font-size: 13px;
+}
+
+.notification {
+    font-size: 20px;
+    color: #182640;
+    cursor: pointer;
+}
+
+.notification-wrap {
+    position: relative;
+}
+
+.notification-bell {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #e2e8f0;
+    background: #f3f6fc;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #182640;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.notification-bell:hover,
+.notification-wrap.open .notification-bell {
+    background: #eaf0fb;
+    border-color: #c9d6ea;
+}
+
+.notification-count {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    background: #dc3545;
+    color: #fff;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.notification-count[hidden] {
+    display: none !important;
+}
+
+.notification-panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    width: min(360px, calc(100vw - 32px));
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgba(16, 31, 61, 0.16);
+    overflow: hidden;
+    z-index: 1080;
+}
+
+.notification-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid #eef1f6;
+}
+
+.notification-head strong {
+    color: #0b1f5c;
+    font-size: 15px;
+}
+
+.notification-mark {
+    border: 0;
+    background: none;
+    color: #315C9A;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+}
+
+.notification-mark:hover {
+    text-decoration: underline;
+}
+
+.notification-list {
+    max-height: 420px;
+    overflow: auto;
+}
+
+.notification-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: inherit;
+    border-bottom: 1px solid #f3f5f9;
+}
+
+.notification-item:hover {
+    background: #f7f9fd;
+}
+
+.notification-item.is-unread {
+    background: #f4f8ff;
+}
+
+.notification-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+}
+
+.notification-icon.is-warning {
+    background: #fff4db;
+    color: #b8860b;
+}
+
+.notification-icon.is-danger {
+    background: #fde8e8;
+    color: #c0392b;
+}
+
+.notification-icon.is-info {
+    background: #e8f0fe;
+    color: #0b4db0;
+}
+
+.notification-icon.is-success {
+    background: #e7f8ee;
+    color: #198754;
+}
+
+.notification-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.notification-copy strong {
+    font-size: 13px;
+    color: #0b1f5c;
+}
+
+.notification-copy span {
+    font-size: 12px;
+    color: #5b6b83;
+}
+
+.notification-copy small {
+    font-size: 11px;
+    color: #8b97ad;
+}
+
+.notification-empty {
+    padding: 28px 16px;
+    text-align: center;
+    color: #8b97ad;
+    font-size: 13px;
+}
+
+.jkr-toast-stack {
+    position: fixed;
+    right: 20px;
+    top: 88px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.jkr-toast {
+    min-width: 220px;
+    max-width: 320px;
+    background: #0b1f5c;
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    box-shadow: 0 10px 24px rgba(11, 31, 92, 0.22);
+}
+
+.jkr-toast.hide {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: 0.25s ease;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    background-color: #ce9717;
+    color: #17233B;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.app-topbar {
+    position: relative;
+    z-index: 1020;
+    flex-shrink: 0;
+    margin: 0;
+    background: #fff;
+    border-radius: 0;
+    min-height: var(--topbar-h);
+    padding: 12px 24px;
+    box-shadow: 0 1px 0 rgba(16, 31, 61, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.app-topbar .profile-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f3f6fc;
+    border: 1px solid #e2e8f0;
+    padding: 7px 14px 7px 7px;
+    border-radius: 50px;
+}
+
+.app-topbar .avatar,
+.profile-dropdown .avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #0b1f5c;
+    color: #c9972b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+}
+
+.app-topbar .profile-info {
+    text-align: left;
+    line-height: 18px;
+}
+
+.app-topbar .profile-info strong {
+    display: block;
+    font-size: 14px;
+    color: #0b1f5c;
+}
+
+.app-topbar .profile-info small {
+    font-size: 11px;
+    color: #16a34a;
+}
+
+.profile-dropdown {
+    width: 230px;
+    border: none;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 5px 25px #0000001a;
+}
+
+.dropdown-header-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 8px;
+}
+
+.profile-dropdown .dropdown-item {
+    padding: 10px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.logout-item {
+    color: #dc3545;
+}
+
+.notification-dot {
+    display: none;
+}
+
+@media (max-width: 991.98px) {
+    .app-topbar {
+        margin: 0;
+        padding: 12px 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar h2 {
+        font-size: 21px;
+    }
+}
