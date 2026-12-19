@@ -5,80 +5,86 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Location | JKR NEXORA</title>
     <link rel="icon" type="image/png" href="../assets/images/favicon.png">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/main.css?v=1">
-    <link rel="stylesheet" href="../css/pages/settings.css?v=2">
-    <link rel="stylesheet" href="../css/pages/settings-location.css?v=1">
-    <script src="../js/config/constants.js"></script>
-    <script src="../js/services/auth.js"></script>
+    <link rel="stylesheet" href="../css/pages/location.css?v=1">
+    <script src="../js/config/constants.js?v=4"></script>
+    <script src="../js/services/auth.js?v=4"></script>
     <script src="../js/services/api.js"></script>
 </head>
 <body>
-    <div class="settings-main container-fluid">
-        <h4 class="mb-3">Location Management</h4>
-
-        <div class="card">
-            <div class="card-header">Add Location</div>
-            <div class="card-body">
-                <form id="locationForm">
-                    <input type="hidden" id="locationEditId">
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Country</label>
-                            <select id="country" class="form-select" required>
-                                <option value="">Loading Countries...</option>
-                            </select>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">State</label>
-                            <select id="state" class="form-select" required disabled>
-                                <option value="">Select State</option>
-                            </select>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">City</label>
-                            <select id="city" class="form-select" required disabled>
-                                <option value="">Select City</option>
-                            </select>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Pincode</label>
-                            <input type="text" id="pincode" class="form-control" placeholder="Enter Pincode" maxlength="10" required>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn btn-gold" id="locationSaveBtn">Add Location</button>
-                    <button type="button" class="btn btn-secondary" onclick="resetLocation()">Clear</button>
-                </form>
-            </div>
+    <div class="location-main container-fluid">
+        <div class="bg-white p-3 rounded shadow-sm mb-4">
+            <h4 class="fw-bold mb-1">Location Management</h4>
+            <p class="text-secondary mb-0">Manage Country, State, City, Village / Town and Pincode</p>
         </div>
 
-        <div class="card">
-            <div class="card-header">Location List</div>
-            <div class="card-body table-responsive">
-                <table class="table table-bordered table-hover">
-                    <thead>
-                        <tr>
-                            <th>S.No</th>
-                            <th>Country</th>
-                            <th>State</th>
-                            <th>City</th>
-                            <th>Pincode</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="locationTable"></tbody>
-                </table>
+        <div class="row g-4">
+            <div class="col-md-6 col-xl-4">
+                <div class="card location-hub-card h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-globe2 fs-1 text-primary"></i>
+                        <h5 class="mt-3">Country</h5>
+                        <p class="text-secondary mb-2">Add and manage countries.</p>
+                        <div class="count mb-3" id="countryCount">0</div>
+                        <a href="location-country.html" class="btn btn-primary">Open Country</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-xl-4">
+                <div class="card location-hub-card h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-map fs-1 text-success"></i>
+                        <h5 class="mt-3">State</h5>
+                        <p class="text-secondary mb-2">Add and manage states.</p>
+                        <div class="count mb-3" id="stateCount">0</div>
+                        <a href="location-state.html" class="btn btn-success">Open State</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-xl-4">
+                <div class="card location-hub-card h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-buildings fs-1" style="color:#c9972b;"></i>
+                        <h5 class="mt-3">City</h5>
+                        <p class="text-secondary mb-2">Add and manage cities.</p>
+                        <div class="count mb-3" id="cityCount">0</div>
+                        <a href="location-city.html" class="btn btn-gold">Open City</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-xl-4">
+                <div class="card location-hub-card h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-houses fs-1 text-info"></i>
+                        <h5 class="mt-3">Village / Town</h5>
+                        <p class="text-secondary mb-2">Add and manage villages and towns.</p>
+                        <div class="count mb-3" id="villageCount">0</div>
+                        <a href="location-village.html" class="btn btn-info text-white">Open Village / Town</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-xl-4">
+                <div class="card location-hub-card h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-postage fs-1 text-danger"></i>
+                        <h5 class="mt-3">Pincode</h5>
+                        <p class="text-secondary mb-2">Add and manage pincodes.</p>
+                        <div class="count mb-3" id="pincodeCount">0</div>
+                        <a href="location-pincode.html" class="btn btn-danger">Open Pincode</a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/components/sidebar.js"></script>
     <script src="../js/components/modal.js"></script>
-    <script src="../js/components/notification.js"></script>
+    <script src="../js/components/notification.js?v=2"></script>
     <script src="../js/main.js"></script>
-    <script src="../js/pages/settings.js?v=2"></script>
-    <script src="../js/pages/settings-location.js?v=1"></script>
+    <script src="../js/pages/location-store.js?v=5"></script>
+    <script src="../js/pages/location.js?v=2"></script>
 </body>
 </html>

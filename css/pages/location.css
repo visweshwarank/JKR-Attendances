@@ -1,0 +1,172 @@
+/* Location module */
+
+.location-main {
+    padding: 0 0 25px;
+}
+
+.location-main .card {
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px #0000000d;
+    margin-bottom: 25px;
+}
+
+.location-main .card-header {
+    background: #0b1f5c;
+    color: #fff;
+    padding: 15px;
+    border-radius: 12px 12px 0 0 !important;
+}
+
+.location-main .btn-gold {
+    background: #c9972b;
+    color: #fff;
+}
+
+.location-main .btn-gold:hover {
+    background: #a87b1c;
+    color: #fff;
+}
+
+.location-main .form-label {
+    font-weight: 600;
+}
+
+.location-main .table thead {
+    background: #dbe9f8;
+}
+
+.location-main .list-table {
+    width: 100%;
+    margin: 0;
+    table-layout: fixed;
+}
+
+.location-main .list-table thead th {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5b6b83;
+    background: #e8f0fa;
+    padding: 12px 16px;
+    white-space: nowrap;
+    border-color: #dce6f2;
+}
+
+.location-main .list-table tbody td {
+    padding: 12px 16px;
+    font-size: 14px;
+    vertical-align: middle;
+    border-color: #eef1f6;
+}
+
+.location-main .list-table .col-sno {
+    width: 88px;
+}
+
+.location-main .list-table .col-action {
+    width: 168px;
+    white-space: nowrap;
+}
+
+.location-main .table-actions {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.location-main .modal-header {
+    background: #0b1f5c;
+}
+
+.location-main .modal-content,
+.location-main .modal-body {
+    overflow: visible;
+}
+
+.location-select {
+    position: relative;
+}
+
+.location-select > select {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 1px;
+    height: 1px;
+}
+
+.location-select-toggle.is-placeholder {
+    color: #6c757d;
+}
+
+.location-select-toggle:disabled {
+    background: #e9ecef;
+}
+
+.location-select-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 1090;
+    background: #fff;
+    border: 1px solid #d0d7e2;
+    border-radius: 8px;
+    box-shadow: 0 10px 24px rgba(16, 31, 61, 0.16);
+    overflow: hidden;
+}
+
+.location-select.open .location-select-menu {
+    display: block;
+}
+
+.location-select-search {
+    margin: 8px;
+    width: calc(100% - 16px);
+}
+
+.location-select-options {
+    max-height: 200px;
+    overflow: auto;
+}
+
+.location-select-options button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #182640;
+}
+
+.location-select-options button:hover,
+.location-select-options button.active {
+    background: #eef3fb;
+}
+
+.location-select-empty {
+    padding: 10px 12px;
+    color: #8b97ad;
+    font-size: 13px;
+}
+
+.location-hub-card {
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000014;
+}
+
+.location-hub-card .count {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0b1f5c;
+}
+
+@media (max-width: 768px) {
+    .location-main {
+        padding: 0 0 15px;
+    }
+}

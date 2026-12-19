@@ -62,307 +62,16 @@ if (document.getElementById("studentTable") && document.getElementById("formModa
 
 
         // =====================================
-        // LOCATION DROPDOWNS
+        // LOCATION DROPDOWNS (Settings > Location)
         // =====================================
 
-        const countrySelect = document.getElementById("recordCountry");
-        const stateSelect = document.getElementById("recordState");
-        const citySelect = document.getElementById("recordCity");
-        const townSelect = document.getElementById("recordTown");
-
-        const API = "https://countriesnow.space/api/v0.1";
-
-
-        // Reset dropdown
-
-        function resetDropdown(select, label) {
-
-            select.innerHTML = `<option value="">Select ${label}</option>`;
-            select.disabled = true;
-
-        }
-
-
-        // Load Countries
-
-        async function loadCountries() {
-
-            countrySelect.innerHTML =
-                '<option value="">Loading Countries...</option>';
-
-            try {
-
-                const response = await fetch(API + "/countries");
-                const result = await response.json();
-
-                if (result.error) throw new Error("Country API error");
-
-                countrySelect.innerHTML =
-                    '<option value="">Select Country</option>';
-
-                result.data.forEach(country => {
-
-                    countrySelect.add(
-                        new Option(country.country, country.country)
-                    );
-
-                });
-
-            } catch (error) {
-
-                countrySelect.innerHTML =
-                    '<option value="">Unable to load countries</option>';
-
-                alert("Unable to load countries. Check internet connection.");
-
-            }
-
-        }
-
-
-        // Load States
-
-        async function loadStates(country) {
-
-            resetDropdown(stateSelect, "State");
-            resetDropdown(citySelect, "City");
-            resetDropdown(townSelect, "Town / Area");
-
-            if (!country) return;
-
-            stateSelect.innerHTML =
-                '<option value="">Loading States...</option>';
-
-            stateSelect.disabled = true;
-
-            try {
-
-                const response = await fetch(API + "/countries/states", {
-
-                    method: "POST",
-
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-
-                    body: JSON.stringify({
-                        country: country
-                    })
-
-                });
-
-                const result = await response.json();
-
-                if (result.error) throw new Error("State API error");
-
-                resetDropdown(stateSelect, "State");
-
-                result.data.states.forEach(state => {
-
-                    stateSelect.add(
-                        new Option(state.name, state.name)
-                    );
-
-                });
-
-                stateSelect.disabled = false;
-
-            } catch (error) {
-
-                resetDropdown(stateSelect, "Unable to load states");
-
-                alert("Unable to load states.");
-
-            }
-
-        }
-
-
-        // Load Cities
-
-        async function loadCities(country, state) {
-
-            resetDropdown(citySelect, "City");
-            resetDropdown(townSelect, "Town / Area");
-
-            if (!country || !state) return;
-
-            citySelect.innerHTML =
-                '<option value="">Loading Cities...</option>';
-
-            citySelect.disabled = true;
-
-            try {
-
-                const response = await fetch(API + "/countries/state/cities", {
-
-                    method: "POST",
-
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-
-                    body: JSON.stringify({
-                        country: country,
-                        state: state
-                    })
-
-                });
-
-                const result = await response.json();
-
-                if (result.error) throw new Error("City API error");
-
-                resetDropdown(citySelect, "City");
-
-                result.data.forEach(city => {
-
-                    citySelect.add(
-                        new Option(city, city)
-                    );
-
-                });
-
-                citySelect.disabled = false;
-
-            } catch (error) {
-
-                resetDropdown(citySelect, "Unable to load cities");
-
-                alert("Unable to load cities.");
-
-            }
-
-        }
-
-
-        // Country Change
-
-        countrySelect.addEventListener("change", async function () {
-
-            await loadStates(this.value);
-
-        });
-
-
-        // State Change
-
-        stateSelect.addEventListener("change", async function () {
-
-            await loadCities(countrySelect.value, this.value);
-
-        });
-
-
-        // =====================================
-        // TOWN / AREA DATA
-        // =====================================
-
-        // These are sample town/area lists.
-        // Add more towns for other cities here.
-
-        const townData = {
-
-            "Theni": [
-                "Theni Town",
-                "Periyakulam",
-                "Bodinayakanur",
-                "Uthamapalayam",
-                "Cumbum",
-                "Andipatti",
-                "Chinnamanur"
-            ],
-
-            "Chennai": [
-                "T Nagar",
-                "Velachery",
-                "Anna Nagar",
-                "Tambaram",
-                "Adyar",
-                "Porur",
-                "Guindy"
-            ],
-
-            "Coimbatore": [
-                "Gandhipuram",
-                "Peelamedu",
-                "RS Puram",
-                "Saibaba Colony",
-                "Singanallur",
-                "Vadavalli"
-            ],
-
-            "Madurai": [
-                "Anna Nagar",
-                "KK Nagar",
-                "Tallakulam",
-                "Goripalayam",
-                "Thirunagar"
-            ],
-
-            "Salem": [
-                "Hasthampatti",
-                "Fairlands",
-                "Ammapet",
-                "Suramangalam"
-            ],
-
-            "Trichy": [
-                "Srirangam",
-                "Thillai Nagar",
-                "Woraiyur",
-                "Cantonment"
-            ]
-
-        };
-
-
-        // Load Towns
-
-        function loadTowns(city) {
-
-            resetDropdown(townSelect, "Town / Area");
-
-            if (!city) return;
-
-            const towns = townData[city] || [];
-
-            if (towns.length === 0) {
-
-                townSelect.add(
-                    new Option("Other / Not Listed", "Other / Not Listed")
-                );
-
-                townSelect.disabled = false;
-
-                return;
-
-            }
-
-            towns.forEach(town => {
-
-                townSelect.add(
-                    new Option(town, town)
-                );
-
-            });
-
-            townSelect.add(
-                new Option("Other / Not Listed", "Other / Not Listed")
-            );
-
-            townSelect.disabled = false;
-
-        }
-
-
-        // City Change
-
-        citySelect.addEventListener("change", function () {
-
-            loadTowns(this.value);
-
-        });
+        const addressFields = window.JKRLocation ? JKRLocation.bindAddressFields({
+            country: "recordCountry",
+            state: "recordState",
+            city: "recordCity",
+            village: "recordVillage",
+            pincode: "recordPincode"
+        }) : null;
 
 
         // =====================================
@@ -484,9 +193,9 @@ if (document.getElementById("studentTable") && document.getElementById("formModa
 
             document.getElementById("resumePreview").innerHTML = "";
 
-            resetDropdown(stateSelect, "State");
-            resetDropdown(citySelect, "City");
-            resetDropdown(townSelect, "Town / Area");
+            if (addressFields) {
+                addressFields.reset();
+            }
 
         }
 
@@ -501,9 +210,9 @@ if (document.getElementById("studentTable") && document.getElementById("formModa
 
                 document.getElementById("resumePreview").innerHTML = "";
 
-                resetDropdown(stateSelect, "State");
-                resetDropdown(citySelect, "City");
-                resetDropdown(townSelect, "Town / Area");
+                if (addressFields) {
+                    addressFields.reset();
+                }
 
             }, 0);
 
@@ -591,11 +300,13 @@ if (document.getElementById("studentTable") && document.getElementById("formModa
 
                     city: document.getElementById("recordCity").value,
 
-                    town: document.getElementById("recordTown").value,
+                    village: document.getElementById("recordVillage").value,
+
+                    town: document.getElementById("recordVillage").value,
 
                     address: document.getElementById("recordAddress").value.trim(),
 
-                    pincode: document.getElementById("recordPincode").value.trim(),
+                    pincode: document.getElementById("recordPincode").value,
 
                     course: document.getElementById("recordCourse").value,
 
@@ -801,7 +512,6 @@ if (document.getElementById("studentTable") && document.getElementById("formModa
                 motherPhone: item.motherPhone,
 
                 recordAddress: item.address,
-                recordPincode: item.pincode,
 
                 recordCourse: item.course,
                 recordBatch: item.batch,
@@ -818,32 +528,14 @@ if (document.getElementById("studentTable") && document.getElementById("formModa
             });
 
 
-            // LOAD COUNTRY, STATE, CITY AND TOWN
-
-            countrySelect.value = item.country || "";
-
-            if (item.country) {
-
-                await loadStates(item.country);
-
-                stateSelect.value = item.state || "";
-
-            }
-
-            if (item.country && item.state) {
-
-                await loadCities(item.country, item.state);
-
-                citySelect.value = item.city || "";
-
-            }
-
-            if (item.city) {
-
-                loadTowns(item.city);
-
-                townSelect.value = item.town || "";
-
+            if (addressFields) {
+                addressFields.set({
+                    country: item.country,
+                    state: item.state,
+                    city: item.city,
+                    village: item.village || item.town,
+                    pincode: item.pincode
+                });
             }
 
 
@@ -938,7 +630,7 @@ if (document.getElementById("studentTable") && document.getElementById("formModa
 
         <p><b>City:</b> ${safe(item.city || "-")}</p>
 
-        <p><b>Town:</b> ${safe(item.town || "-")}</p>
+        <p><b>Village / Town:</b> ${safe(item.village || item.town || "-")}</p>
 
         <p><b>Street Address:</b> ${safe(item.address || "-")}</p>
 
@@ -998,7 +690,9 @@ if (document.getElementById("studentTable") && document.getElementById("formModa
 
         renderStudents();
 
-        loadCountries();
+        if (addressFields) {
+            addressFields.reset();
+        }
         window.openForm = openForm;
         window.viewStudent = viewStudent;
         window.editStudent = editStudent;

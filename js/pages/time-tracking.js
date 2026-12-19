@@ -32,7 +32,21 @@
 
     function init(group, storageKey) {
         var select = document.getElementById("personSelect");
+        var session = window.JKRAuth && JKRAuth.getSession ? JKRAuth.getSession() : null;
+        var isAdmin = !window.JKRAuth || JKRAuth.isAdmin(session);
+        var person = window.JKRAuth && JKRAuth.personName ? JKRAuth.personName(session) : "";
         var people = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        if (!isAdmin) {
+            people = people.filter(function (item) { return item.name === person; });
+            if (!people.length && person) {
+                people = [{ name: person }];
+            }
+            select.disabled = true;
+            var back = document.querySelector('a[href="time-tracking.html"]');
+            if (back) {
+                back.style.display = "none";
+            }
+        }
         select.innerHTML = people.length
             ? people.map(function (item) {
                 return '<option value="' + item.name + '">' + item.name + "</option>";
@@ -49,7 +63,15 @@
             var name = select.value;
             var log = currentLog(name);
             document.getElementById("hoursLabel").textContent = (log && log.hours) || "00:00 Hrs";
-            var rows = getLogs().filter(function (row) { return row.group === group; }).slice().reverse();
+            var rows = getLogs().filter(function (row) {
+                if (row.group !== group) {
+                    return false;
+                }
+                if (!isAdmin && row.name !== select.value) {
+                    return false;
+                }
+                return true;
+            }).slice().reverse();
             var body = document.getElementById("logTable");
             if (!rows.length) {
                 body.innerHTML = '<tr><td colspan="5" class="empty-state">No time logs yet.</td></tr>';
@@ -86,6 +108,9 @@
             });
             saveLogs(logs);
             render();
+            if (window.JKRNotify) {
+                JKRNotify.refresh();
+            }
         });
 
         document.getElementById("checkOutBtn").addEventListener("click", function () {
@@ -109,6 +134,9 @@
             }
             saveLogs(logs);
             render();
+            if (window.JKRNotify) {
+                JKRNotify.refresh();
+            }
         });
 
         select.addEventListener("change", render);

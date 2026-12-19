@@ -16,17 +16,16 @@ function renderCourses() {
 
     table.innerHTML = courses.map((item, index) => `
         <tr>
-            <td>${index + 1}</td>
+            <td class="col-sno">${index + 1}</td>
             <td>${escapeHTML(item.name)}</td>
             <td>${escapeHTML(item.duration)}</td>
             <td>₹${escapeHTML(item.fees)}</td>
             <td>${escapeHTML(item.description || "-")}</td>
-            <td>
-                <button class="btn btn-sm btn-primary"
-                onclick="editCourse('${item.id}')">Edit</button>
-
-                <button class="btn btn-sm btn-danger"
-                onclick="deleteCourse('${item.id}')">Delete</button>
+            <td class="col-action">
+                <div class="table-actions">
+                    <button class="btn btn-sm btn-primary" onclick="editCourse('${item.id}')">Edit</button>
+                    <button class="btn btn-sm btn-danger" onclick="deleteCourse('${item.id}')">Delete</button>
+                </div>
             </td>
         </tr>
     `).join("");
@@ -58,9 +57,11 @@ document.getElementById("courseForm").addEventListener("submit", function(e) {
 
     renderCourses();
 
+    hideFormModal("courseModal");
+
     resetCourse();
 
-    alert("Course saved successfully!");
+    notifyMessage("Course saved successfully!");
 });
 
 /* EDIT COURSE */
@@ -84,9 +85,12 @@ function editCourse(id) {
     document.getElementById("courseSaveBtn").textContent =
         "Update Course";
 
-    document.getElementById("courseForm").scrollIntoView({
-        behavior: "smooth"
-    });
+    var title = document.getElementById("courseModalTitle");
+    if (title) {
+        title.textContent = "Update Course";
+    }
+
+    showFormModal("courseModal");
 }
 
 /* DELETE COURSE */
@@ -112,6 +116,16 @@ function resetCourse() {
 
     document.getElementById("courseSaveBtn").textContent =
         "Add Course";
+
+    var title = document.getElementById("courseModalTitle");
+    if (title) {
+        title.textContent = "Add Course";
+    }
+}
+
+var courseModal = document.getElementById("courseModal");
+if (courseModal) {
+    courseModal.addEventListener("hidden.bs.modal", resetCourse);
 }
 
 renderCourses();

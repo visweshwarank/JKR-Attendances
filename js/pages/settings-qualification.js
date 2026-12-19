@@ -227,17 +227,16 @@ function renderQualifications() {
 
     table.innerHTML = qualifications.map((item, index) => `
         <tr>
-            <td>${index + 1}</td>
+            <td class="col-sno">${index + 1}</td>
             <td>${escapeHTML(item.type)}</td>
             <td>${escapeHTML(item.level)}</td>
             <td>${escapeHTML(item.department || "-")}</td>
             <td>${escapeHTML(item.subDepartment || "-")}</td>
-            <td>
-                <button class="btn btn-sm btn-primary"
-                onclick="editQualification('${item.id}')">Edit</button>
-
-                <button class="btn btn-sm btn-danger"
-                onclick="deleteQualification('${item.id}')">Delete</button>
+            <td class="col-action">
+                <div class="table-actions">
+                    <button class="btn btn-sm btn-primary" onclick="editQualification('${item.id}')">Edit</button>
+                    <button class="btn btn-sm btn-danger" onclick="deleteQualification('${item.id}')">Delete</button>
+                </div>
             </td>
         </tr>
     `).join("");
@@ -297,9 +296,11 @@ document.getElementById("qualificationForm").addEventListener("submit", function
 
     renderQualifications();
 
+    hideFormModal("qualificationModal");
+
     resetQualification();
 
-    alert("Qualification saved successfully!");
+    notifyMessage("Qualification saved successfully!");
 });
 
 /* EDIT QUALIFICATION */
@@ -332,9 +333,12 @@ function editQualification(id) {
     document.getElementById("qualificationSaveBtn").textContent =
         "Update Qualification";
 
-    document.getElementById("qualificationForm").scrollIntoView({
-        behavior: "smooth"
-    });
+    var title = document.getElementById("qualificationModalTitle");
+    if (title) {
+        title.textContent = "Update Qualification";
+    }
+
+    showFormModal("qualificationModal");
 }
 
 /* DELETE QUALIFICATION */
@@ -373,6 +377,16 @@ function resetQualification() {
 
     document.getElementById("qualificationSaveBtn").textContent =
         "Add Qualification";
+
+    var title = document.getElementById("qualificationModalTitle");
+    if (title) {
+        title.textContent = "Add Qualification";
+    }
+}
+
+var qualificationModal = document.getElementById("qualificationModal");
+if (qualificationModal) {
+    qualificationModal.addEventListener("hidden.bs.modal", resetQualification);
 }
 
 renderQualifications();

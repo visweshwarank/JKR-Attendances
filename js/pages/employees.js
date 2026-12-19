@@ -59,161 +59,13 @@ reader.readAsDataURL(file);
 });
 }
 
-// COUNTRY / STATE / CITY DROPDOWNS
-const API = "https://countriesnow.space/api/v0.1";
-
-async function loadCountries(selected=""){
-const select = $("recordCountry");
-select.innerHTML = '<option value="">Loading Countries...</option>';
-
-try{
-const response = await fetch(API + "/countries");
-const result = await response.json();
-
-select.innerHTML = '<option value="">Select Country</option>';
-
-(result.data || []).forEach(item=>{
-const option = document.createElement("option");
-option.value = item.country;
-option.textContent = item.country;
-select.appendChild(option);
-});
-
-if(selected) select.value = selected;
-}catch(error){
-select.innerHTML = '<option value="">Unable to load countries</option>';
-alert("Country list load ஆகவில்லை. Internet connection check பண்ணு.");
-}
-}
-
-async function loadStates(country, selected=""){
-const state = $("recordState");
-state.innerHTML = '<option value="">Loading States...</option>';
-state.disabled = true;
-resetCity();
-
-if(!country){
-state.innerHTML = '<option value="">Select State</option>';
-return;
-}
-
-try{
-const response = await fetch(API + "/countries/states",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({country})
-});
-const result = await response.json();
-
-state.innerHTML = '<option value="">Select State</option>';
-(result.data?.states || []).forEach(item=>{
-const option = document.createElement("option");
-option.value = item.name;
-option.textContent = item.name;
-state.appendChild(option);
-});
-
-state.disabled = false;
-if(selected) state.value = selected;
-}catch(error){
-state.innerHTML = '<option value="">Unable to load states</option>';
-}
-}
-
-async function loadCities(country,stateName,selected=""){
-const city = $("recordCity");
-city.innerHTML = '<option value="">Loading Cities...</option>';
-city.disabled = true;
-resetTown();
-
-if(!country || !stateName){
-city.innerHTML = '<option value="">Select City</option>';
-return;
-}
-
-try{
-const response = await fetch(API + "/countries/state/cities",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({country,state:stateName})
-});
-const result = await response.json();
-
-city.innerHTML = '<option value="">Select City</option>';
-(result.data || []).forEach(item=>{
-const option = document.createElement("option");
-option.value = item;
-option.textContent = item;
-city.appendChild(option);
-});
-
-city.disabled = false;
-if(selected) city.value = selected;
-}catch(error){
-city.innerHTML = '<option value="">Unable to load cities</option>';
-}
-}
-
-// Sample town / area list. Add more towns as needed.
-const townData = {
-"Theni":["Theni Town","Periyakulam","Bodinayakanur","Cumbum","Andipatti","Uthamapalayam"],
-"Chennai":["T Nagar","Velachery","Anna Nagar","Adyar","Tambaram","Porur"],
-"Coimbatore":["Gandhipuram","RS Puram","Peelamedu","Singanallur","Saibaba Colony"],
-"Madurai":["Anna Nagar","KK Nagar","Thirunagar","Tallakulam","Goripalayam"],
-"Salem":["Hasthampatti","Fairlands","Ammapet","Suramangalam"],
-"Trichy":["Srirangam","Thillai Nagar","Woraiyur","Cantonment"]
-};
-
-function resetCity(){
-$("recordCity").innerHTML='<option value="">Select City</option>';
-$("recordCity").disabled=true;
-resetTown();
-}
-
-function resetTown(){
-$("recordTown").innerHTML='<option value="">Select Town / Area</option>';
-$("recordTown").disabled=true;
-}
-
-function loadTowns(city,selected=""){
-const town = $("recordTown");
-town.innerHTML='<option value="">Select Town / Area</option>';
-
-if(!city){
-town.disabled=true;
-return;
-}
-
-const list = townData[city] || ["Other / Not Listed"];
-
-list.forEach(item=>{
-const option=document.createElement("option");
-option.value=item;
-option.textContent=item;
-town.appendChild(option);
-});
-
-town.disabled=false;
-if(selected && !list.includes(selected)){
-const option=document.createElement("option");
-option.value=selected;
-option.textContent=selected;
-town.appendChild(option);
-}
-if(selected) town.value=selected;
-}
-
-$("recordCountry").addEventListener("change",()=>{
-loadStates($("recordCountry").value);
-});
-
-$("recordState").addEventListener("change",()=>{
-loadCities($("recordCountry").value,$("recordState").value);
-});
-
-$("recordCity").addEventListener("change",()=>{
-loadTowns($("recordCity").value);
-});
+const addressFields = window.JKRLocation ? JKRLocation.bindAddressFields({
+country: "recordCountry",
+state: "recordState",
+city: "recordCity",
+village: "recordVillage",
+pincode: "recordPincode"
+}) : null;
 
 // OPEN FORM
 function openForm(){
@@ -223,8 +75,9 @@ $("formTitle").textContent="Add New Employee";
 $("saveButton").textContent="Register Employee";
 $("photoPreview").innerHTML="";
 $("resumePreview").innerHTML="";
-resetCity();
-loadCountries();
+if (addressFields) {
+addressFields.reset();
+}
 formModal.show();
 }
 
@@ -256,9 +109,10 @@ resume:resume,
 country:$("recordCountry").value,
 state:$("recordState").value,
 city:$("recordCity").value,
-town:$("recordTown").value,
+village:$("recordVillage").value,
+town:$("recordVillage").value,
 street:$("recordStreet").value.trim(),
-pincode:$("recordPincode").value.trim(),
+pincode:$("recordPincode").value,
 
 department:$("recordDepartment").value,
 designation:$("recordDesignation").value.trim(),
@@ -337,7 +191,6 @@ $("recordEmail").value=item.email || "";
 $("emergencyContact").value=item.emergencyContact || "";
 
 $("recordStreet").value=item.street || "";
-$("recordPincode").value=item.pincode || "";
 
 $("recordDepartment").value=item.department || "";
 $("recordDesignation").value=item.designation || "";
@@ -354,16 +207,14 @@ $("resumePreview").innerHTML=item.resume ?
 
 formModal.show();
 
-await loadCountries(item.country || "");
-
-if(item.country){
-await loadStates(item.country,item.state || "");
-}
-if(item.country && item.state){
-await loadCities(item.country,item.state,item.city || "");
-}
-if(item.city){
-loadTowns(item.city,item.town || "");
+if (addressFields) {
+addressFields.set({
+country: item.country,
+state: item.state,
+city: item.city,
+village: item.village || item.town,
+pincode: item.pincode
+});
 }
 }
 
@@ -393,7 +244,7 @@ $("viewDetails").innerHTML=`
 <p><b>Country:</b> ${safe(item.country || "-")}</p>
 <p><b>State:</b> ${safe(item.state || "-")}</p>
 <p><b>City:</b> ${safe(item.city || "-")}</p>
-<p><b>Town / Area:</b> ${safe(item.town || "-")}</p>
+<p><b>Village / Town:</b> ${safe(item.village || item.town || "-")}</p>
 <p><b>Street Address:</b> ${safe(item.street || "-")}</p>
 <p><b>Pincode:</b> ${safe(item.pincode || "-")}</p>
 
@@ -423,7 +274,6 @@ alert("Employee Deleted Successfully!");
 
 // INITIAL LOAD
 renderEmployees();
-loadCountries();
 window.openForm = openForm;
 window.viewEmployee = viewEmployee;
 window.editEmployee = editEmployee;

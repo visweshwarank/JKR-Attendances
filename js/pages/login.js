@@ -7,15 +7,22 @@
     var message = document.getElementById("formMessage");
     var forgot = document.getElementById("forgotLink");
 
-    var saved = localStorage.getItem(JKRAuth.REMEMBER_KEY);
-    if (saved) {
-        username.value = saved;
-        remember.checked = true;
-    }
-
     function showMessage(text, color) {
         message.style.color = color;
         message.textContent = text;
+    }
+
+    var saved = localStorage.getItem(JKRAuth.REMEMBER_KEY);
+    if (saved) {
+        try {
+            var parsed = JSON.parse(saved);
+            username.value = parsed && typeof parsed === "object"
+                ? (parsed.username || "")
+                : saved;
+        } catch (error) {
+            username.value = saved;
+        }
+        remember.checked = true;
     }
 
     toggle.addEventListener("click", function () {
@@ -29,7 +36,7 @@
 
     forgot.addEventListener("click", function (event) {
         event.preventDefault();
-        showMessage("Contact admin at info@jkrnexora.com. Demo login: admin / admin123", "#0b4db0");
+        showMessage("Use your registered username and password. Demo: admin / admin123", "#0b4db0");
     });
 
     form.addEventListener("submit", function (event) {
@@ -47,11 +54,13 @@
         }
 
         if (remember.checked) {
-            localStorage.setItem(JKRAuth.REMEMBER_KEY, username.value.trim());
+            localStorage.setItem(JKRAuth.REMEMBER_KEY, JSON.stringify({
+                username: username.value.trim()
+            }));
         } else {
             localStorage.removeItem(JKRAuth.REMEMBER_KEY);
         }
 
-        window.location.href = JKRAuth.href("pages/dashboard.html");
+        window.location.href = JKRAuth.homePage();
     });
 })();

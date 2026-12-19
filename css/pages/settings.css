@@ -32,6 +32,41 @@ body {
 .table thead {
     background: #dbe9f8;
 }
+.settings-main .list-table {
+    width: 100%;
+    margin: 0;
+    table-layout: fixed;
+}
+.settings-main .list-table thead th {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5b6b83;
+    background: #e8f0fa;
+    padding: 12px 16px;
+    white-space: nowrap;
+    border-color: #dce6f2;
+}
+.settings-main .list-table tbody td {
+    padding: 12px 16px;
+    font-size: 14px;
+    vertical-align: middle;
+    border-color: #eef1f6;
+}
+.settings-main .list-table .col-sno {
+    width: 88px;
+}
+.settings-main .list-table .col-action {
+    width: 168px;
+    white-space: nowrap;
+}
+.settings-main .table-actions {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+}
+.settings-main .modal-header {
+    background: #0b1f5c;
+}
 @media(max-width:768px) {
     .settings-main {
         padding: 0 0 15px;

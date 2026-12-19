@@ -22,6 +22,26 @@ function escapeHTML(value) {
     });
 }
 
+function showFormModal(id) {
+    if (window.JKRModal) {
+        JKRModal.show(id);
+    }
+}
+
+function hideFormModal(id) {
+    if (window.JKRModal) {
+        JKRModal.hide(id);
+    }
+}
+
+function notifyMessage(message) {
+    if (window.JKRNotify && typeof JKRNotify.info === "function") {
+        JKRNotify.info(message);
+        return;
+    }
+    window.alert(message);
+}
+
 (function () {
     var file = (window.location.pathname.split("/").pop() || "").toLowerCase();
     if (file !== "settings.html") {

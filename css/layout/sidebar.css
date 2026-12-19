@@ -146,6 +146,22 @@
     border-left: 3px solid #d6a42f;
 }
 
+.app-sidebar .nav-sub .nav-sub {
+    padding-left: 12px;
+    margin-bottom: 0;
+}
+
+.app-sidebar .nav-sub .nav-item.has-sub > .nav-link {
+    font-size: 13px;
+    padding: 8px 12px;
+    margin-bottom: 4px;
+}
+
+.app-sidebar .nav-sub .nav-item.has-sub.active-parent > .nav-link {
+    background-color: #203B69;
+    color: #ffffff;
+}
+
 .sidebar-close {
     position: absolute;
     top: 12px;

@@ -63,29 +63,92 @@
         return path;
     }
 
+    function sessionInfo() {
+        return {
+            isAdmin: !window.JKRAuth || JKRAuth.isAdmin(),
+            name: window.JKRAuth && JKRAuth.personName ? JKRAuth.personName() : "",
+            type: window.JKRAuth && JKRAuth.roleType ? JKRAuth.roleType() : "admin"
+        };
+    }
+
+    function isForSession(item, session) {
+        var audience = item.audience || "admin";
+        if (audience === "admin") {
+            return session.isAdmin;
+        }
+        if (audience === "user") {
+            if (session.isAdmin) {
+                return false;
+            }
+            if (item.person && item.person !== session.name) {
+                return false;
+            }
+            if (item.group && item.group !== session.type) {
+                return false;
+            }
+            return true;
+        }
+        return session.isAdmin;
+    }
+
+    function trackingHref(group) {
+        return group === "student" ? "pages/student-time-tracking.html" : "pages/employee-time-tracking.html";
+    }
+
     function collect() {
-        var items = readJSON(EXTRA_KEY, []).slice();
+        var session = sessionInfo();
         var today = todayStamp();
         var leaves = readJSON("jkrLeaves", []);
         var attendance = readJSON("jkrAttendance", []);
         var timeLogs = readJSON("jkrTimeLogs", []);
+        var items = [];
+
+        readJSON(EXTRA_KEY, []).forEach(function (item) {
+            if (isForSession(item, session)) {
+                items.push(item);
+            }
+        });
 
         leaves.forEach(function (row) {
-            if (row.status !== "Pending") {
+            var who = row.employee || "";
+            var group = row.group || "employee";
+            var when = row.from
+                ? (row.to && row.to !== row.from ? row.from + " – " + row.to : row.from)
+                : timeLabel(leaveTimestamp(row));
+
+            if (row.status === "Pending") {
+                items.push({
+                    id: "leave-request-" + row.id,
+                    title: "Leave request pending",
+                    text: (who || "Someone") + " applied for " + (row.type || "leave") + ".",
+                    href: "pages/leave.html",
+                    icon: "bi-calendar-minus",
+                    tone: "warning",
+                    at: leaveTimestamp(row),
+                    audience: "admin",
+                    person: who,
+                    group: group,
+                    when: when
+                });
                 return;
             }
-            items.push({
-                id: "leave-" + row.id,
-                title: "Leave request pending",
-                text: (row.employee || "An employee") + " applied for " + (row.type || "leave") + ".",
-                href: "pages/leave.html",
-                icon: "bi-calendar-minus",
-                tone: "warning",
-                at: leaveTimestamp(row),
-                when: row.from
-                    ? (row.to && row.to !== row.from ? row.from + " – " + row.to : row.from)
-                    : timeLabel(leaveTimestamp(row))
-            });
+
+            if (row.status === "Approved" || row.status === "Rejected") {
+                var decided = row.status === "Approved" ? "approved" : "rejected";
+                items.push({
+                    id: "leave-decision-" + row.id + "-" + row.status,
+                    title: "Leave " + decided,
+                    text: "Your " + (row.type || "leave") + " request was " + decided + ".",
+                    href: "pages/leave.html",
+                    icon: row.status === "Approved" ? "bi-check-circle" : "bi-x-circle",
+                    tone: row.status === "Approved" ? "success" : "danger",
+                    at: row.decidedAt || leaveTimestamp(row),
+                    audience: "user",
+                    person: who,
+                    group: group,
+                    when: when
+                });
+            }
         });
 
         attendance.forEach(function (row) {
@@ -101,6 +164,9 @@
                     icon: "bi-person-x",
                     tone: "danger",
                     at: today + "T08:00:00",
+                    audience: "admin",
+                    person: row.name || "",
+                    group: row.type || "employee",
                     when: "Today"
                 });
             }
@@ -113,27 +179,55 @@
                     icon: "bi-clock-history",
                     tone: "warning",
                     at: today + "T09:30:00",
+                    audience: "admin",
+                    person: row.name || "",
+                    group: row.type || "employee",
                     when: row.time ? "Today, " + row.time : "Today"
                 });
             }
         });
 
         timeLogs.forEach(function (row) {
-            if (row.date !== today || !row.checkIn || row.checkOut) {
+            if (row.date !== today) {
                 return;
             }
-            items.push({
-                id: "openlog-" + row.group + "-" + row.name,
-                title: "Still checked in",
-                text: (row.name || "Someone") + " has not checked out yet.",
-                href: row.group === "student" ? "pages/student-time-tracking.html" : "pages/employee-time-tracking.html",
-                icon: "bi-box-arrow-right",
-                tone: "info",
-                at: today + "T18:00:00",
-                when: row.checkIn ? "In since " + row.checkIn : "Today"
-            });
+            var group = row.group || "employee";
+            var who = row.name || "Someone";
+            if (row.checkIn) {
+                items.push({
+                    id: "checkin-" + today + "-" + group + "-" + who,
+                    title: "Check in",
+                    text: who + " checked in at " + row.checkIn + ".",
+                    href: trackingHref(group),
+                    icon: "bi-box-arrow-in-right",
+                    tone: "info",
+                    at: today + "T09:00:00",
+                    audience: "admin",
+                    person: who,
+                    group: group,
+                    when: "Today, " + row.checkIn
+                });
+            }
+            if (row.checkOut) {
+                items.push({
+                    id: "checkout-" + today + "-" + group + "-" + who,
+                    title: "Check out",
+                    text: who + " checked out at " + row.checkOut + ".",
+                    href: trackingHref(group),
+                    icon: "bi-box-arrow-right",
+                    tone: "success",
+                    at: today + "T18:00:00",
+                    audience: "admin",
+                    person: who,
+                    group: group,
+                    when: "Today, " + row.checkOut
+                });
+            }
         });
 
+        items = items.filter(function (item) {
+            return isForSession(item, session);
+        });
         items.sort(function (a, b) {
             return String(b.at || "").localeCompare(String(a.at || ""));
         });
@@ -290,7 +384,10 @@
             href: item.href || "pages/dashboard.html",
             icon: item.icon || "bi-bell",
             tone: item.tone || "info",
-            at: item.at || new Date().toISOString()
+            at: item.at || new Date().toISOString(),
+            audience: item.audience || "admin",
+            person: item.person || "",
+            group: item.group || ""
         });
         writeJSON(EXTRA_KEY, list.slice(0, 40));
         render();
