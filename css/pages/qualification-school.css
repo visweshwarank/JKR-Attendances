@@ -1,0 +1,95 @@
+
+/* ================= SCHOOL QUALIFICATION ================= */
+
+#schoolQualificationPage {
+    padding: 20px;
+    background: #f3f6fc;
+    min-height: 80vh;
+}
+
+#schoolQualificationPage .page-header h3 {
+    color: #0b1f5c;
+    font-weight: 700;
+}
+
+#schoolQualificationPage .qualification-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(11, 31, 92, 0.08);
+    overflow: hidden;
+}
+
+#schoolQualificationPage .card-header {
+    background: #0b1f5c;
+    color: #fff;
+    padding: 16px 20px;
+}
+
+#schoolQualificationPage .card-body {
+    padding: 22px;
+}
+
+#schoolQualificationPage .table thead th {
+    background: #dbe9f8;
+    color: #0b1f5c;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#schoolQualificationPage .table td {
+    vertical-align: middle;
+}
+
+#schoolQualificationPage .btn-primary {
+    background: #0b1f5c;
+    border-color: #0b1f5c;
+}
+
+#schoolQualificationPage .btn-primary:hover {
+    background: #0a2a8f;
+    border-color: #0a2a8f;
+}
+
+#qualificationModal .modal-content {
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+#qualificationModal .modal-header {
+    background: #0b1f5c;
+    color: #fff;
+}
+
+#qualificationModal .modal-header .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+#qualificationModal .form-label {
+    color: #0b1f5c;
+    font-weight: 600;
+}
+
+#qualificationModal .form-select {
+    min-height: 44px;
+    border-radius: 7px;
+}
+
+#qualificationModal .form-select:focus {
+    border-color: #c9972b;
+    box-shadow: 0 0 0 0.2rem rgba(201, 151, 43, 0.15);
+}
+
+@media (max-width: 768px) {
+    #schoolQualificationPage {
+        padding: 12px;
+    }
+
+    #schoolQualificationPage .card-body {
+        padding: 12px;
+    }
+
+    #schoolQualificationPage .page-header {
+        gap: 15px;
+    }
+}

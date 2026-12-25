@@ -114,9 +114,8 @@
             "location-city.html": ["City", "Add and manage cities"],
             "location-village.html": ["Village / Town", "Add and manage villages and towns"],
             "location-pincode.html": ["Pincode", "Add and manage pincodes"],
-            "qualification.html": ["Qualification", "Manage qualification types"],
+            "qualification.html": ["Qualification", "Mangae School and College Qualifications"],
             "course.html": ["Course & Fees", "Manage courses and fees"],
-            "admin.html": ["Admin", "Manage admin users"]
         };
         return map[file] || [document.title.replace("JKR NEXORA", "").replace("|", "").trim() || "JKR NEXORA", "Attendance Management System"];
     }

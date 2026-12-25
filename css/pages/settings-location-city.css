@@ -1,0 +1,29 @@
+/* Settings > City */
+
+#cityPage .card-header {
+    background: #0b1f5c;
+    color: #ffffff;
+}
+
+#cityPage .card {
+    border-radius: 10px;
+    border: 1px solid #dbe3f0;
+}
+
+#cityPage .form-label {
+    font-weight: 600;
+    color: #0b1f5c;
+}
+
+#cityPage .form-select {
+    border-radius: 6px;
+}
+
+#cityPage .form-control {
+    border-radius: 6px;
+}
+
+#cityPage .table thead th {
+    background: #dbe9f8;
+    color: #0b1f5c;
+}

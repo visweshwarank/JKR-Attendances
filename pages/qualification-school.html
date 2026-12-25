@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>School Qualification | JKR NEXORA</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/main.css?v=1">
+
+    <!-- Settings CSS -->
+    <link rel="stylesheet" href="../css/settings.css?v=2">
+
+    <!-- School Qualification CSS -->
+    <link rel="stylesheet" href="../css/pages/settings-qualification-school.css?v=1">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header id="header">
+    </header>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar">
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="mainContent">
+
+        <div id="schoolQualificationPage" class="settings-main container-fluid">
+
+            <!-- PAGE HEADER -->
+            <div class="page-header d-flex justify-content-between align-items-center flex-wrap mb-4">
+
+                <div>
+                    <h3 class="fw-bold mb-1">
+                        <i class="bi bi-mortarboard-fill me-2"></i>
+                        School Qualification
+                    </h3>
+
+                    <p class="text-muted mb-0">
+                        Manage School Standards and Groups
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    data-bs-toggle="modal"
+                    data-bs-target="#qualificationModal"
+                    onclick="resetSchoolQualification()">
+
+                    <i class="bi bi-plus-circle me-2"></i>
+                    Add Qualification
+
+                </button>
+
+            </div>
+
+            <!-- QUALIFICATION TABLE CARD -->
+            <div class="card qualification-card">
+
+                <div class="card-header d-flex justify-content-between align-items-center">
+
+                    <h5 class="mb-0">
+                        <i class="bi bi-list-ul me-2"></i>
+                        School Qualification List
+                    </h5>
+
+                    <span class="badge bg-light text-dark">
+                        School
+                    </span>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered table-hover align-middle">
+
+                            <thead>
+                                <tr>
+                                    <th style="width: 80px;">S.No</th>
+                                    <th>Standard</th>
+                                    <th>School Group</th>
+                                    <th style="width: 180px;">Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="qualificationTable">
+
+                                <tr>
+                                    <td colspan="4" class="text-center">
+                                        No School Qualification Records Found
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ADD / EDIT QUALIFICATION MODAL -->
+    <div class="modal fade" id="qualificationModal" tabindex="-1" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <!-- MODAL HEADER -->
+                <div class="modal-header">
+
+                    <h5 class="modal-title" id="qualificationModalTitle">
+                        Add School Qualification
+                    </h5>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                    </button>
+
+                </div>
+
+                <!-- FORM -->
+                <form id="qualificationForm">
+
+                    <div class="modal-body">
+
+                        <input type="hidden" id="qualificationEditId">
+
+                        <!-- STANDARD -->
+                        <div class="mb-3">
+
+                            <label for="qualificationLevel" class="form-label">
+                                Standard <span class="text-danger">*</span>
+                            </label>
+
+                            <select
+                                class="form-select"
+                                id="qualificationLevel"
+                                required>
+
+                                <option value="">Select Standard</option>
+
+                                <option value="10th Standard">
+                                    10th Standard
+                                </option>
+
+                                <option value="11th Standard">
+                                    11th Standard
+                                </option>
+
+                                <option value="12th Standard">
+                                    12th Standard
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- SCHOOL GROUP -->
+                        <div class="mb-3" id="departmentBox" style="display: none;">
+
+                            <label for="department" class="form-label">
+                                School Group <span class="text-danger">*</span>
+                            </label>
+
+                            <select
+                                class="form-select"
+                                id="department">
+
+                                <option value="">Select Group</option>
+
+                                <option value="Bio-Maths">
+                                    Bio-Maths
+                                </option>
+
+                                <option value="Computer Science">
+                                    Computer Science
+                                </option>
+
+                                <option value="Pure Science">
+                                    Pure Science
+                                </option>
+
+                                <option value="Commerce">
+                                    Commerce
+                                </option>
+
+                                <option value="Arts">
+                                    Arts
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- INFO -->
+                        <div class="alert alert-info mb-0">
+
+                            <i class="bi bi-info-circle me-2"></i>
+
+                            10th Standard does not require a group.
+                            11th and 12th Standards require a School Group.
+
+                        </div>
+
+                    </div>
+
+                    <!-- MODAL FOOTER -->
+                    <div class="modal-footer">
+
+                        <button
+                            type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+
+                            Cancel
+
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                            id="qualificationSaveBtn">
+
+                            Add Qualification
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+    </footer>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- COMMON JS -->
+    <script src="../js/constants.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/settings.js"></script>
+
+    <!-- SCHOOL QUALIFICATION JS -->
+    <script src="../js/pages/settings-qualification-school.js?v=1"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,29 @@
+/* Settings > State */
+
+#statePage .card-header {
+    background: #0b1f5c;
+    color: #ffffff;
+}
+
+#statePage .card {
+    border-radius: 10px;
+    border: 1px solid #dbe3f0;
+}
+
+#statePage .form-label {
+    font-weight: 600;
+    color: #0b1f5c;
+}
+
+#statePage .form-select {
+    border-radius: 6px;
+}
+
+#statePage .form-control {
+    border-radius: 6px;
+}
+
+#statePage .table thead th {
+    background: #dbe9f8;
+    color: #0b1f5c;
+}

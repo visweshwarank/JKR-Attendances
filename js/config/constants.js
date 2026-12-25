@@ -40,7 +40,7 @@
         },
         MENU: [
             { href: "pages/dashboard.html", icon: "bi-grid-fill", label: "Dashboard", match: ["dashboard.html"], roles: ["admin", "employee", "student"] },
-            { href: "pages/profile.html", icon: "bi-person-circle", label: "My Profile", match: ["profile.html"], roles: ["employee", "student"] },
+            { href: "pages/profile.html", icon: "bi-person-circle", label: "My Profile", match: ["profile.html"], roles: ["employee", "student", "admin"] },
             { href: "pages/employees.html", icon: "bi-people", label: "Employees", match: ["employees.html", "employee-list.html"], roles: ["admin"] },
             { href: "pages/students.html", icon: "bi-mortarboard", label: "Students", match: ["students.html", "student-list.html"], roles: ["admin"] },
             {
@@ -78,8 +78,9 @@
                     "location-village.html",
                     "location-pincode.html",
                     "qualification.html",
+                    "qualification-school.html",
+                    "qualification-college.html",
                     "course.html",
-                    "admin.html"
                 ],
                 roles: ["admin"],
                 children: [
@@ -102,11 +103,25 @@
                             { href: "pages/location-pincode.html", label: "Pincode" }
                         ]
                     },
-                    { href: "pages/qualification.html", label: "Qualification" },
+                ],
+                children: [
+                    {
+                        href: "pages/qualification.html",
+                        label: "Qualification",
+                        match: [
+                            "qualification.html",
+                            "qualification-school.html",
+                            "qualification-college.html"
+                        ],
+                        children: [
+                            { href: "pages/qualification-school.html", label: "School"},
+                            { href: "pages/qualification-college.html", label: "College"}
+                        ]
+                    },
                     { href: "pages/course.html", label: "Course & Fees" },
                     { href: "pages/admin.html", label: "Admin" }
-                ]
-            }
-        ]
+                ],
+            },
+        ],
     };
 })(window);

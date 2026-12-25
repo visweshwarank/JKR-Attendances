@@ -183,37 +183,61 @@
         return href("pages/dashboard.html");
     }
 
-    function matchAdmin(user, pass) {
-        var customPassword = localStorage.getItem("jkrAdminPassword");
-        var defaultAdminPassword = customPassword || DEFAULT_USER.password;
+   
+function matchAdmin(user, pass) {
 
-        if (user.toLowerCase() === DEFAULT_USER.username && pass === defaultAdminPassword) {
-            return {
-                username: DEFAULT_USER.username,
-                name: DEFAULT_USER.name,
-                role: DEFAULT_USER.role,
-                type: "admin"
-            };
-        }
+    var customPassword = localStorage.getItem("jkrAdminPassword");
+    var defaultAdminPassword = customPassword || DEFAULT_USER.password;
 
-        var matchedAdmin = getAdmins().find(function (admin) {
-            var idMatch = [admin.adminId, admin.email, admin.name].some(function (value) {
-                return String(value || "").trim().toLowerCase() === user.toLowerCase();
-            });
-            return idMatch && String(admin.password || "") === pass;
-        });
-
-        if (!matchedAdmin) {
-            return null;
-        }
-
+    // DEFAULT ADMIN LOGIN
+    if (
+        user.toLowerCase() === DEFAULT_USER.username &&
+        pass === defaultAdminPassword
+    ) {
         return {
-            username: matchedAdmin.adminId || user,
-            name: matchedAdmin.name || "Admin",
-            role: matchedAdmin.role || "Administrator",
+            username: DEFAULT_USER.username,
+            adminId: DEFAULT_USER.username,
+            name: DEFAULT_USER.name,
+            email: "",
+            phone: "",
+            photo: "",
+            role: DEFAULT_USER.role,
+            status: "Active",
             type: "admin"
         };
     }
+
+    // CUSTOM ADMIN LOGIN
+    var matchedAdmin = getAdmins().find(function (admin) {
+
+        var idMatch = [
+            admin.adminId,
+            admin.email,
+            admin.name
+        ].some(function (value) {
+            return String(value || "").trim().toLowerCase() === user.toLowerCase();
+        });
+
+        return idMatch && String(admin.password || "") === pass;
+    });
+
+    if (!matchedAdmin) {
+        return null;
+    }
+
+    return {
+        username: matchedAdmin.adminId || user,
+        adminId: matchedAdmin.adminId || user,
+        name: matchedAdmin.name || "Admin",
+        email: matchedAdmin.email || "",
+        phone: matchedAdmin.phone || "",
+        photo: matchedAdmin.photo || "",
+        role: matchedAdmin.role || "Administrator",
+        status: matchedAdmin.status || "Active",
+        type: "admin"
+    };
+}
+
 
     function sessionFromPerson(matched, type, user) {
         return {

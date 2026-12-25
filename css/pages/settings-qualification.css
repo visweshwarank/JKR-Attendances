@@ -1,5 +1,74 @@
-/* Settings > Qualification */
-#departmentBox,
-#subDepartmentBox {
-    display: none;
+
+/* ================= QUALIFICATION HUB ================= */
+
+.qualification-main {
+    padding: 20px;
+    min-height: 80vh;
+    background: #f3f6fc;
+}
+
+/* CARD */
+
+.qualification-hub-card {
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(11, 31, 92, 0.08);
+    transition: all 0.3s ease;
+}
+
+.qualification-hub-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(11, 31, 92, 0.14);
+}
+
+.qualification-hub-card .card-body {
+    padding: 25px;
+}
+
+.qualification-hub-card h5 {
+    color: #0b1f5c;
+}
+
+.qualification-hub-card p {
+    min-height: 48px;
+}
+
+/* LEVEL TAGS */
+
+.qualification-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.qualification-info span {
+    background: #dbe9f8;
+    color: #0b1f5c;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* BUTTONS */
+
+.qualification-hub-card .btn {
+    border-radius: 7px;
+    padding: 9px 18px;
+    font-weight: 600;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .qualification-main {
+        padding: 12px;
+    }
+
+    .qualification-hub-card .card-body {
+        padding: 18px;
+    }
+
 }

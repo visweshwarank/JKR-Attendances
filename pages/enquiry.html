@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enquiry Form | JKR NEXORA</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/main.css?v=1">
+    <link rel="stylesheet" href="../css/pages/enquiry.css?v=1">
+
+    <script src="../js/config/constants.js?v=4"></script>
+    <script src="../js/services/auth.js?v=4"></script>
+    <script src="../js/services/api.js"></script>
+</head>
+
+<body>
+
+    <div class="container-fluid">
+        <div class="dashboard-card">
+
+            <div class="enquiry-page">
+
+                <div class="enquiry-heading">
+                    <div>
+                        <h4><i class="bi bi-clipboard2-plus"></i> Enquiry Management</h4>
+                        <p>Register and manage student / client enquiries.</p>
+                    </div>
+                    <span class="enquiry-tag">JKR NEXORA</span>
+                </div>
+
+                <form id="enquiryForm">
+
+                    <div class="enquiry-form-header">
+                        <h3>JKR NEXORA TECHNOLOGIES</h3>
+                        <span>ENQUIRY FORM</span>
+                    </div>
+
+                    <!-- CUSTOMER DETAILS -->
+                    <div class="enquiry-section">
+                        <h5><i class="bi bi-person-lines-fill"></i> Customer Details</h5>
+
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label>Student / Client Name *</label>
+                                <input type="text" class="form-control" id="clientName" required>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label>Date *</label>
+                                <input type="date" class="form-control" id="enquiryDate" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Mobile Number *</label>
+                                <input type="tel" class="form-control" id="mobile"
+                                       pattern="[0-9]{10}" maxlength="10" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>E-Mail</label>
+                                <input type="email" class="form-control" id="email">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Place</label>
+                                <input type="text" class="form-control" id="place">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>College / Company</label>
+                                <input type="text" class="form-control" id="collegeCompany">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ENQUIRY TYPE -->
+                    <div class="enquiry-section">
+                        <h5><i class="bi bi-list-check"></i> Enquiry For *</h5>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="check-option">
+                                    <input type="checkbox" name="enquiryFor" value="Courses / Training">
+                                    Courses / Training
+                                </label>
+
+                                <label class="check-option">
+                                    <input type="checkbox" name="enquiryFor" value="College Project">
+                                    College Project
+                                </label>
+
+                                <label class="check-option">
+                                    <input type="checkbox" name="enquiryFor" value="Career Guidance">
+                                    Career Guidance
+                                </label>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="check-option">
+                                    <input type="checkbox" name="enquiryFor" value="Internship">
+                                    Internship
+                                </label>
+
+                                <label class="check-option">
+                                    <input type="checkbox" name="enquiryFor" value="Software Development Services">
+                                    Software Development Services
+                                </label>
+
+                                <label class="check-option">
+                                    <input type="checkbox" name="enquiryFor" value="Other">
+                                    Other
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- INTERESTED COURSE -->
+                    <div class="enquiry-section">
+                        <h5><i class="bi bi-mortarboard"></i> Interested Course / Technology / Service</h5>
+
+                        <input type="text" class="form-control" id="interestedCourse"
+                               placeholder="Example: Mobile App Development">
+                    </div>
+
+                    <!-- REQUIREMENT -->
+                    <div class="enquiry-section">
+                        <h5><i class="bi bi-chat-left-text"></i> Requirement / Message</h5>
+
+                        <textarea class="form-control" id="requirement" rows="4"
+                                  placeholder="Enter customer requirements..."></textarea>
+                    </div>
+
+                    <!-- SOURCE -->
+                    <div class="enquiry-section">
+                        <h5><i class="bi bi-megaphone"></i> How did you hear about us?</h5>
+
+                        <div class="source-options">
+                            <label><input type="checkbox" name="source" value="Google"> Google</label>
+                            <label><input type="checkbox" name="source" value="Instagram"> Instagram</label>
+                            <label><input type="checkbox" name="source" value="YouTube"> YouTube</label>
+                            <label><input type="checkbox" name="source" value="LinkedIn"> LinkedIn</label>
+                            <label><input type="checkbox" name="source" value="Referral"> Referral</label>
+                            <label><input type="checkbox" name="source" value="Walk-in"> Walk-in</label>
+                            <label><input type="checkbox" name="source" value="Other"> Other</label>
+                        </div>
+                    </div>
+
+                    <!-- OFFICE USE -->
+                    <div class="enquiry-section office-section">
+                        <h5><i class="bi bi-building"></i> Office Use</h5>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label>Handled By</label>
+                                <input type="text" class="form-control" id="handledBy">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Follow-up Date</label>
+                                <input type="date" class="form-control" id="followUpDate">
+                            </div>
+
+                            <div class="col-12">
+                                <label>Enquiry Status</label>
+
+                                <div class="status-options">
+                                    <label><input type="radio" name="status" value="New" checked> New</label>
+                                    <label><input type="radio" name="status" value="Follow up"> Follow up</label>
+                                    <label><input type="radio" name="status" value="Interested"> Interested</label>
+                                    <label><input type="radio" name="status" value="Converted"> Converted</label>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label>Remarks</label>
+                                <textarea class="form-control" id="remarks" rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="enquiry-actions">
+                        <button type="reset" class="btn btn-light">
+                            <i class="bi bi-arrow-counterclockwise"></i> Reset
+                        </button>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> Submit Enquiry
+                        </button>
+                    </div>
+
+                    <div id="enquiryMessage" class="mt-3"></div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="../js/components/sidebar.js"></script>
+    <script src="../js/components/modal.js"></script>
+    <script src="../js/components/notification.js?v=2"></script>
+    <script src="../js/main.js"></script>
+
+    <script src="../js/pages/enquiry.js?v=1"></script>
+
+</body>
+</html>

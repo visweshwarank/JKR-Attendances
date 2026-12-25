@@ -1,0 +1,25 @@
+/* Settings > Country */
+
+#countryPage .card-header {
+    background: #0b1f5c;
+    color: #ffffff;
+}
+
+#countryPage .card {
+    border-radius: 10px;
+    border: 1px solid #dbe3f0;
+}
+
+#countryPage .form-label {
+    font-weight: 600;
+    color: #0b1f5c;
+}
+
+#countryPage .form-select {
+    border-radius: 6px;
+}
+
+#countryPage .table thead th {
+    background: #dbe9f8;
+    color: #0b1f5c;
+}

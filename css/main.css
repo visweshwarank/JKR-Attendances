@@ -10,3 +10,50 @@
 @import url("components/forms.css");
 @import url("components/modals.css");
 @import url("components/loader.css");
+
+
+/* Nested Settings Submenu */
+
+.app-sidebar .nav-sub {
+    list-style: none;
+    padding-left: 18px;
+    margin: 0;
+    display: none;
+}
+
+.app-sidebar .nav-item.has-sub.open > .nav-sub {
+    display: block;
+}
+
+.app-sidebar .nav-sub .nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+/* Nested Location Menu */
+
+.app-sidebar .nav-sub .nav-sub {
+    padding-left: 15px;
+    margin-top: 3px;
+}
+
+.app-sidebar .nav-sub .nav-sub .nav-link {
+    font-size: 12px;
+    padding: 9px 12px;
+}
+
+/* Submenu Arrow */
+
+.app-sidebar .nav-caret {
+    margin-left: auto;
+    transition: transform 0.3s ease;
+}
+
+.app-sidebar .nav-item.has-sub.open > .nav-link .nav-caret {
+    transform: rotate(180deg);
+}
+
